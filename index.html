@@ -168,5 +168,77 @@ footer strong{font-family:Georgia,serif;letter-spacing:2px;color:#e0c17c}
 <p>Helping people find services, support and meaningful ways to say goodbye.</p>
 <p class="small">An independent UK-wide funeral and bereavement directory.</p>
 </footer>
-</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchBox = document.querySelector(".directory-search input");
+  const searchButton = document.querySelector(".directory-search button");
+
+  if (!searchBox || !searchButton) return;
+
+  let results = document.createElement("div");
+  results.id = "search-results";
+  results.style.marginTop = "20px";
+  results.style.color = "#10233f";
+  results.style.fontWeight = "bold";
+
+  document.querySelector(".directory-search").after(results);
+
+  function searchServices() {
+    const location = searchBox.value.trim();
+
+    if (!location) {
+      results.textContent = "Please enter a town, city or postcode.";
+      return;
+    }
+
+    results.textContent =
+      "Your search for " + location +
+      " has been received! This is a demonstration. Real local business listings will be connected in a later stage.";
+  }
+
+  searchButton.addEventListener("click", searchServices);
+
+  searchBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      searchServices();
+    }
+  });
+});
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchBox = document.querySelector(".directory-search input");
+  const searchButton = document.querySelector(".directory-search button");
+
+  if (!searchBox || !searchButton) return;
+
+  let results = document.createElement("div");
+  results.id = "search-results";
+  results.style.marginTop = "20px";
+  results.style.color = "#10233f";
+  results.style.fontWeight = "bold";
+
+  document.querySelector(".directory-search").after(results);
+
+  function searchServices() {
+    const location = searchBox.value.trim();
+
+    if (!location) {
+      results.textContent = "Please enter a town, city or postcode.";
+      return;
+    }
+
+    results.textContent =
+      "Your search for " + location +
+      " has been received! This is a demonstration. Real local business listings will be connected in a later stage.";
+  }
+
+  searchButton.addEventListener("click", searchServices);
+
+  searchBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      searchServices();
+    }
+  });
+});
+</script></body>
 </html>
