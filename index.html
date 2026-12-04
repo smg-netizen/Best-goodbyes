@@ -121,7 +121,29 @@ button {
   margin:12px 0;
 }
 .result-card h3 {color:var(--navy);margin-top:0}
-.result-card a,.info-card a {color:#173e68;font-weight:bold}
+.result-card a,.info-card a {
+  color:#173e68;
+  font-weight:bold;
+}
+.result-card p {overflow-wrap:anywhere}
+.contact-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+.action-link {
+  display:inline-block;
+  background:var(--navy);
+  color:var(--gold) !important;
+  border:1px solid var(--gold);
+  border-radius:7px;
+  padding:10px 13px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+.action-link:hover {background:#203d62}
 .notice {
   background:#f8f1df;
   padding:12px;
@@ -141,7 +163,6 @@ footer strong {color:var(--gold)}
 </style>
 </head>
 <body>
-
 <header>
   <h1 class="logo">BEST GOODBYES</h1>
   <p>Care, guidance and support when it matters most</p>
@@ -268,7 +289,6 @@ Listings and contact information should be checked with providers.
 <script>
 const API = "https://funeralfinder.org/api/v1/funeral-directors.json";
 let funeralDirectors = [];
-let loadError = "";
 
 const input = document.getElementById("location-search");
 const results = document.getElementById("search-results");
@@ -276,13 +296,19 @@ const searchButton = document.getElementById("search-button");
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
 function getValue(item, names) {
   for (const name of names) {
-    if (item[name] !== undefined && item[name] !== null && item[name] !== "") {
+    if (item[name] !== undefined &&
+        item[name] !== null &&
+        item[name] !== "") {
       return item[name];
     }
   }
@@ -291,8 +317,15 @@ function getValue(item, names) {
 
 function extractRecords(data) {
   if (Array.isArray(data)) return data;
+
   if (data && typeof data === "object") {
-    for (const key of ["data","results","funeral_directors","funeralDirectors","items"]) {
+    for (const key of [
+      "data",
+      "results",
+      "funeral_directors",
+      "funeralDirectors",
+      "items"
+    ]) {
       if (Array.isArray(data[key])) return data[key];
     }
   }
@@ -300,20 +333,29 @@ function extractRecords(data) {
 }
 
 async function loadDatabase() {
-  results.innerHTML = "<p>Connecting to the UK funeral director database...</p>";
+  results.innerHTML =
+    "<p>Connecting to the UK funeral director database...</p>";
+
   try {
     const response = await fetch(API);
-    if (!response.ok) throw new Error("Database returned " + response.status);
+
+    if (!response.ok) {
+      throw new Error("Database returned " + response.status);
+    }
+
     const data = await response.json();
     funeralDirectors = extractRecords(data);
+
     if (!funeralDirectors.length) {
       throw new Error("The data format needs checking.");
     }
-    results.innerHTML = "<p>Database connected. " +
+
+    results.innerHTML =
+      "<p>Database connected. " +
       funeralDirectors.length +
       " funeral director records loaded.</p>";
+
   } catch (error) {
-    loadError = error.message;
     results.innerHTML =
       "<p>The live database could not be connected from this website yet. " +
       "This may be due to browser access restrictions. We will set up a secure connection next.</p>" +
@@ -321,11 +363,55 @@ async function loadDatabase() {
   }
 }
 
+function makeWebsiteLink(website) {
+  if (!website) return "";
+
+  try {
+    const url = new URL(
+      website.startsWith("http") ? website : "https://" + website
+    );
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return "";
+    }
+
+    return url.href;
+  } catch (error) {
+    return "";
+  }
+}
+
+function makePhoneLink(phone) {
+  if (!phone) return "";
+
+  const cleaned = String(phone).trim();
+  const safePhone = cleaned.replace(/[^\d+]/g, "");
+
+  if (!safePhone || !/\d/.test(safePhone)) return "";
+
+  return "tel:" + safePhone;
+}
+
+function makeMapsLink(name, address, town, postcode) {
+  const searchText = [
+    name,
+    address,
+    town,
+    postcode
+  ].filter(Boolean).join(", ");
+
+  if (!searchText) return "";
+
+  return "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(searchText);
+}
+
 function searchDirectors() {
   const term = input.value.trim().toLowerCase();
 
   if (!term) {
-    results.innerHTML = "<p>Please enter a town, city or postcode.</p>";
+    results.innerHTML =
+      "<p>Please enter a town, city or postcode.</p>";
     return;
   }
 
@@ -347,51 +433,113 @@ function searchDirectors() {
   }).slice(0,30);
 
   if (!matches.length) {
-    results.innerHTML = "<p>No funeral directors found for that search. Try a town or postcode.</p>";
+    results.innerHTML =
+      "<p>No funeral directors found for that search. Try a town or postcode.</p>";
     return;
   }
 
-  results.innerHTML = "<h3>Funeral directors found</h3>" +
+  results.innerHTML =
+    "<h3>Funeral directors found</h3>" +
     matches.map(item => {
-      const name = getValue(item,["name","business_name","company_name","funeral_director"]);
+      const name = getValue(item,[
+        "name","business_name","company_name","funeral_director"
+      ]);
+
       const town = getValue(item,["town","city","locality"]);
       const postcode = getValue(item,["postcode","post_code"]);
-      const phone = getValue(item,["phone","telephone","phone_number"]);
-      const website = getValue(item,["website","url","web_address"]);
-      const address = getValue(item,["address","address1","address_line_1"]);
 
-      let websiteLink = "";
-      if (website) {
-        try {
-          const url = new URL(website.startsWith("http") ? website : "https://" + website);
-          if (url.protocol === "https:" || url.protocol === "http:") {
-            websiteLink = `<p><a href="${escapeHTML(url.href)}" target="_blank" rel="noopener">Visit website</a></p>`;
-          }
-        } catch(e) {}
+      const phone = getValue(item,[
+        "phone","telephone","phone_number"
+      ]);
+
+      const website = getValue(item,[
+        "website","url","web_address"
+      ]);
+
+      const email = getValue(item,[
+        "email","email_address","contact_email"
+      ]);
+
+      const address = getValue(item,[
+        "address","address1","address_line_1"
+      ]);
+
+      const displayName = name || "Funeral Director";
+      const phoneLink = makePhoneLink(phone);
+      const websiteLink = makeWebsiteLink(String(website || ""));
+      const mapsLink = makeMapsLink(
+        displayName,
+        address,
+        town,
+        postcode
+      );
+
+      let contactLink = "";
+
+      if (email) {
+        const safeEmail = String(email).trim();
+
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
+          contactLink =
+            `<a class="action-link" href="mailto:${escapeHTML(safeEmail)}">Contact by email</a>`;
+        }
+      } else if (phoneLink) {
+        contactLink =
+          `<a class="action-link" href="${escapeHTML(phoneLink)}">Contact</a>`;
       }
 
-      return `<div class="result-card">
-        <h3>${escapeHTML(name || "Funeral Director")}</h3>
-        <p>${escapeHTML(address)} ${escapeHTML(town)} ${escapeHTML(postcode)}</p>
-        ${phone ? `<p>Telephone: ${escapeHTML(phone)}</p>` : ""}
-        ${websiteLink}
-      </div>`;
+      return `
+        <div class="result-card">
+          <h3>${escapeHTML(displayName)}</h3>
+
+          <p>
+            ${escapeHTML(address)}
+            ${escapeHTML(town)}
+            ${escapeHTML(postcode)}
+          </p>
+
+          ${phone
+            ? `<p>Telephone: ${escapeHTML(phone)}</p>`
+            : "<p>Telephone details not available.</p>"}
+
+          <div class="contact-actions">
+            ${phoneLink
+              ? `<a class="action-link" href="${escapeHTML(phoneLink)}">Call now</a>`
+              : ""}
+
+            ${websiteLink
+              ? `<a class="action-link" href="${escapeHTML(websiteLink)}" target="_blank" rel="noopener noreferrer">Visit website</a>`
+              : ""}
+
+            ${mapsLink
+              ? `<a class="action-link" href="${escapeHTML(mapsLink)}" target="_blank" rel="noopener noreferrer">Get directions</a>`
+              : ""}
+
+            ${contactLink}
+          </div>
+        </div>
+      `;
     }).join("");
 }
 
 searchButton.addEventListener("click", searchDirectors);
+
 input.addEventListener("keydown", event => {
-  if (event.key === "Enter") searchDirectors();
+  if (event.key === "Enter") {
+    searchDirectors();
+  }
 });
 
 document.querySelectorAll("[data-category]").forEach(button => {
   button.addEventListener("click", () => {
     if (button.dataset.category === "Funeral Directors") {
       input.value = "";
-      results.innerHTML = "<p>Enter a town, city or postcode to find funeral directors.</p>";
+      results.innerHTML =
+        "<p>Enter a town, city or postcode to find funeral directors.</p>";
       input.focus();
     } else {
-      results.innerHTML = "<p>" + escapeHTML(button.dataset.category) +
+      results.innerHTML =
+        "<p>" + escapeHTML(button.dataset.category) +
         " listings will be added in a later stage.</p>";
     }
   });
