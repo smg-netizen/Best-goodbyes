@@ -3,175 +3,140 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10233f">
-<title>Best Goodbyes | Funeral Services and Support</title>
+<title>Best Goodbyes | UK Funeral Services</title>
 <style>
 :root {
-  --navy: #10233f;
-  --gold: #d6b46a;
-  --cream: #f8f5ed;
-  --white: #ffffff;
-  --ink: #263449;
+  --navy:#10233f;
+  --gold:#d6b46a;
+  --cream:#f8f5ed;
+  --white:#fff;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  line-height: 1.6;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:#263449;
+  line-height:1.6;
 }
-header {
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-  padding: 38px 16px 25px;
-  border-bottom: 4px solid var(--gold);
+header,footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  border-bottom:4px solid var(--gold);
 }
 .logo {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 8vw, 48px);
-  letter-spacing: 3px;
-  margin: 0;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:clamp(30px,7vw,46px);
+  letter-spacing:3px;
+  margin:0;
 }
-.tagline { margin: 8px 0 0; }
 nav {
-  background: #172e4e;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 13px;
+  background:#172e4e;
+  padding:14px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-nav a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 14px;
-}
-nav a:hover { color: var(--gold); }
+nav a {color:white;text-decoration:none}
+nav a:hover {color:var(--gold)}
 .hero {
-  text-align: center;
-  padding: 55px 20px;
-  background: var(--navy);
-  color: white;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:45px 20px;
 }
-.hero h2 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: var(--gold);
+.hero h2 {color:var(--gold);font-family:Georgia,serif}
+section {max-width:1050px;margin:auto;padding:30px 18px}
+.heading {
+  text-align:center;
+  color:var(--navy);
+  font-family:Georgia,serif;
+  font-size:27px;
 }
-.hero p { max-width: 650px; margin: 12px auto; }
-section {
-  max-width: 1050px;
-  margin: auto;
-  padding: 35px 18px;
+.directory,.info-card {
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  margin-bottom:18px;
 }
-h2, h3 { color: var(--navy); }
-.section-heading {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 27px;
+.search-area {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:20px 0;
 }
-.directory {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 25px 18px;
-  margin-top: 25px;
-}
-.directory-search {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin: 22px 0;
-}
-.directory-search input {
-  flex: 1;
-  min-width: 190px;
-  max-width: 430px;
-  padding: 15px;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  font-size: 16px;
+.search-area input {
+  flex:1;
+  min-width:190px;
+  max-width:450px;
+  padding:15px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  font-size:16px;
 }
 button {
-  cursor: pointer;
-  font-size: 15px;
+  cursor:pointer;
+  padding:14px 22px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:15px;
 }
-.search-button, .gold-button {
-  background: var(--navy);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 14px 24px;
-  border-radius: 8px;
-  font-weight: bold;
+.search-button {
+  background:var(--navy);
+  color:var(--gold);
+  border:1px solid var(--gold);
 }
-.search-button:hover, .gold-button:hover {
-  background: #244366;
-}
-.service-grid, .info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.service-grid,.info-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 .service-card {
-  background: var(--navy);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  border-radius: 9px;
-  padding: 17px 8px;
-  text-align: center;
-  font-weight: bold;
+  background:var(--navy);
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:16px 8px;
+  text-align:center;
+  border-radius:9px;
 }
 .service-card button {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-weight: bold;
-  width: 100%;
-  min-height: 44px;
+  background:transparent;
+  color:inherit;
+  border:0;
+  width:100%;
 }
-.service-card:hover { background: #244366; }
-#search-results {
-  margin-top: 22px;
+.results {margin-top:22px}
+.result-card {
+  background:white;
+  border:1px solid #e5dfd0;
+  border-radius:9px;
+  padding:17px;
+  margin:12px 0;
 }
-.result-card, .info-card {
-  background: var(--white);
-  padding: 18px;
-  border-radius: 9px;
-  border: 1px solid #e5dfd0;
-  margin: 12px 0;
-}
-.result-card h3 { margin-top: 0; }
+.result-card h3 {color:var(--navy);margin-top:0}
+.result-card a,.info-card a {color:#173e68;font-weight:bold}
 .notice {
-  font-size: 13px;
-  color: #665b43;
-  background: #f8f1df;
-  padding: 12px;
-  border-radius: 8px;
+  background:#f8f1df;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
 }
-.info-card a, .support-links a {
-  color: #173e68;
-  font-weight: bold;
+.info-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+footer {border-top:4px solid var(--gold);border-bottom:0}
+footer strong {color:var(--gold)}
+@media(min-width:650px) {
+  .service-grid {grid-template-columns:repeat(4,1fr)}
+  .info-grid {grid-template-columns:repeat(3,1fr)}
 }
-.support-links li { margin: 12px 0; }
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 30px 16px;
-  border-top: 4px solid var(--gold);
-}
-footer strong { color: var(--gold); }
-@media (min-width: 650px) {
-  .service-grid { grid-template-columns: repeat(4, 1fr); }
-  .info-grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 380px) {
-  .service-grid { grid-template-columns: 1fr; }
+@media(max-width:380px) {
+  .service-grid,.info-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -179,7 +144,7 @@ footer strong { color: var(--gold); }
 
 <header>
   <h1 class="logo">BEST GOODBYES</h1>
-  <p class="tagline">Care, guidance and support when it matters most</p>
+  <p>Care, guidance and support when it matters most</p>
 </header>
 
 <nav>
@@ -187,198 +152,252 @@ footer strong { color: var(--gold); }
   <a href="#support">Bereavement Support</a>
   <a href="#community">Community</a>
   <a href="#events">Events</a>
-  <a href="#about">About Us</a>
+  <a href="#about">About</a>
 </nav>
 
 <div class="hero">
   <h2>Helping you find the right support</h2>
-  <p>A place to discover funeral services, independent businesses,
-  helpful information and bereavement support across the UK.</p>
-  <a href="#directory" class="gold-button">Explore Services</a>
+  <p>Discover funeral services, independent suppliers and bereavement support across the UK.</p>
+  <a href="#directory" style="color:#d6b46a">Explore the directory</a>
 </div>
 
 <main>
-
 <section id="directory">
-  <div class="directory">
-    <h2 class="section-heading">Find Funeral Services</h2>
-    <p style="text-align:center">
-      Search by town, city, postcode or service.
-    </p>
+<div class="directory">
+<h2 class="heading">Find Funeral Services</h2>
+<p style="text-align:center">Search by town, city, postcode or service.</p>
 
-    <div class="directory-search">
-      <input id="location-search" type="search"
-        placeholder="Enter town, city or postcode"
-        aria-label="Search by town, city or postcode">
-      <button class="search-button" id="search-button" type="button">
-        Search
-      </button>
-    </div>
+<div class="search-area">
+<input id="location-search" type="search"
+placeholder="Enter town, city or postcode">
+<button class="search-button" id="search-button">Search</button>
+</div>
 
-    <p class="notice">
-      Demonstration directory: the example listings below are fictional.
-      Real business listings will be added when the directory database is connected.
-    </p>
+<p class="notice">
+The funeral director database is supplied by FuneralFinder.
+Listings and contact information should be checked with providers.
+</p>
 
-    <div class="service-grid">
-      <div class="service-card"><button data-category="Funeral Directors">Funeral Directors</button></div>
-      <div class="service-card"><button data-category="Celebrants">Funeral Celebrants</button></div>
-      <div class="service-card"><button data-category="Florists">Florists</button></div>
-      <div class="service-card"><button data-category="Transport">Funeral Transport</button></div>
-      <div class="service-card"><button data-category="Crematoriums">Crematoriums</button></div>
-      <div class="service-card"><button data-category="Burial">Burial Services</button></div>
-      <div class="service-card"><button data-category="Stationery">Funeral Stationery</button></div>
-      <div class="service-card"><button data-category="Bereavement">Bereavement Support</button></div>
-    </div>
+<div class="service-grid">
+<div class="service-card"><button data-category="Funeral Directors">Funeral Directors</button></div>
+<div class="service-card"><button data-category="Celebrants">Celebrants</button></div>
+<div class="service-card"><button data-category="Florists">Florists</button></div>
+<div class="service-card"><button data-category="Transport">Funeral Transport</button></div>
+<div class="service-card"><button data-category="Crematoriums">Crematoriums</button></div>
+<div class="service-card"><button data-category="Burial">Burial Services</button></div>
+<div class="service-card"><button data-category="Stationery">Funeral Stationery</button></div>
+<div class="service-card"><button data-category="Bereavement">Bereavement Support</button></div>
+</div>
 
-    <div id="search-results" aria-live="polite"></div>
-  </div>
+<div id="search-results" class="results" aria-live="polite"></div>
+</div>
 </section>
 
 <section id="support">
-  <h2 class="section-heading">Bereavement Support</h2>
-  <p style="text-align:center">
-    You do not have to face grief alone. These organisations offer support.
-  </p>
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>Samaritans</h3>
-      <p>Someone to talk to, day or night.</p>
-      <a href="https://www.samaritans.org/" target="_blank" rel="noopener">Visit Samaritans</a>
-    </div>
-    <div class="info-card">
-      <h3>Cruse Bereavement Support</h3>
-      <p>Information and support following a bereavement.</p>
-      <a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Visit Cruse</a>
-    </div>
-    <div class="info-card">
-      <h3>At a Loss</h3>
-      <p>Help finding bereavement support in the UK.</p>
-      <a href="https://www.ataloss.org/" target="_blank" rel="noopener">Visit At a Loss</a>
-    </div>
-  </div>
+<h2 class="heading">Bereavement Support</h2>
+<div class="info-grid">
+<div class="info-card">
+<h3>Samaritans</h3>
+<p>Someone to talk to, day or night.</p>
+<a href="https://www.samaritans.org/" target="_blank" rel="noopener">Visit Samaritans</a>
+</div>
+<div class="info-card">
+<h3>Cruse Bereavement Support</h3>
+<p>Support after a bereavement.</p>
+<a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Visit Cruse</a>
+</div>
+<div class="info-card">
+<h3>At a Loss</h3>
+<p>Find bereavement support in the UK.</p>
+<a href="https://www.ataloss.org/" target="_blank" rel="noopener">Visit At a Loss</a>
+</div>
+</div>
 </section>
 
 <section id="community">
-  <h2 class="section-heading">Community and Fundraising</h2>
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>Share a Fundraiser</h3>
-      <p>A place to discover and share fundraising campaigns.</p>
-      <p><strong>Coming soon</strong></p>
-    </div>
-    <div class="info-card">
-      <h3>Community Forum</h3>
-      <p>A welcoming space for conversations and shared experiences.</p>
-      <p><strong>Coming soon</strong></p>
-    </div>
-    <div class="info-card">
-      <h3>Reviews and Ratings</h3>
-      <p>Our planned directory will support reviews from verified customers.</p>
-      <p><strong>Coming soon</strong></p>
-    </div>
-  </div>
+<h2 class="heading">Community and Fundraising</h2>
+<div class="info-grid">
+<div class="info-card">
+<h3>Fundraising</h3>
+<p>Discover and share fundraising campaigns.</p>
+<strong>Coming soon</strong>
+</div>
+<div class="info-card">
+<h3>Community Forum</h3>
+<p>A welcoming place for shared experiences.</p>
+<strong>Coming soon</strong>
+</div>
+<div class="info-card">
+<h3>Reviews and Ratings</h3>
+<p>Reviews from verified service customers.</p>
+<strong>Coming soon</strong>
+</div>
+</div>
 </section>
 
 <section id="events">
-  <h2 class="section-heading">Awareness Events and News</h2>
-  <div class="info-card">
-    <p>Find information about remembrance events, community activities
-    and bereavement awareness.</p>
-    <p><strong>Event listings coming soon.</strong></p>
-  </div>
+<h2 class="heading">Awareness Events and News</h2>
+<div class="info-card">
+<p>Discover remembrance events, community activities and bereavement awareness.</p>
+<strong>Event listings coming soon.</strong>
+</div>
 </section>
 
 <section id="newsletter">
-  <h2 class="section-heading">Best Goodbyes Newsletter</h2>
-  <div class="info-card">
-    <p>We plan to share helpful information, news and updates.</p>
-    <p><strong>Newsletter registration coming soon.</strong></p>
-  </div>
+<h2 class="heading">Best Goodbyes Newsletter</h2>
+<div class="info-card">
+<p>Helpful information, news and updates.</p>
+<strong>Newsletter registration coming soon.</strong>
+</div>
 </section>
 
 <section id="about">
-  <h2 class="section-heading">About Best Goodbyes</h2>
-  <div class="info-card">
-    <p>Best Goodbyes aims to bring funeral services, independent suppliers,
-    useful information and bereavement support together in one accessible place.</p>
-    <p>Our aim is to help people find guidance and support at difficult times.</p>
-  </div>
+<h2 class="heading">About Best Goodbyes</h2>
+<div class="info-card">
+<p>Best Goodbyes aims to bring funeral services, independent suppliers, useful information and bereavement support together in one accessible place.</p>
+</div>
 </section>
-
 </main>
 
 <footer>
-  <strong>BEST GOODBYES</strong>
-  <p>Care, guidance and support when it matters most.</p>
-  <p>Information and directory services for the UK.</p>
-  <small>Always check service details directly with providers.</small>
+<strong>BEST GOODBYES</strong>
+<p>Care, guidance and support when it matters most.</p>
+<small>Funeral director data source: FuneralFinder. Please verify information directly with providers.</small>
 </footer>
 
 <script>
-const examples = [
-  {name:"Example Funeral Director", category:"Funeral Directors", town:"Reading", postcode:"RG1"},
-  {name:"Example Independent Celebrant", category:"Celebrants", town:"Reading", postcode:"RG2"},
-  {name:"Example Family Florist", category:"Florists", town:"Oxford", postcode:"OX1"},
-  {name:"Example Funeral Transport", category:"Transport", town:"London", postcode:"SW1"},
-  {name:"Example Crematorium", category:"Crematoriums", town:"Bristol", postcode:"BS1"},
-  {name:"Example Burial Service", category:"Burial", town:"Reading", postcode:"RG4"},
-  {name:"Example Funeral Stationery", category:"Stationery", town:"Oxford", postcode:"OX2"},
-  {name:"Example Bereavement Support", category:"Bereavement", town:"London", postcode:"E1"}
-];
+const API = "https://funeralfinder.org/api/v1/funeral-directors.json";
+let funeralDirectors = [];
+let loadError = "";
 
 const input = document.getElementById("location-search");
 const results = document.getElementById("search-results");
+const searchButton = document.getElementById("search-button");
 
-function showResults(query, category) {
-  const term = query.trim().toLowerCase();
-
-  if (!term && !category) {
-    results.innerHTML = "<p>Please enter a town, city or postcode, or choose a service category.</p>";
-    return;
-  }
-
-  const matches = examples.filter(item => {
-    const locationMatch = !term ||
-      item.town.toLowerCase().includes(term) ||
-      item.postcode.toLowerCase().includes(term);
-
-    const categoryMatch = !category || item.category === category;
-    return locationMatch && categoryMatch;
-  });
-
-  if (!matches.length) {
-    results.innerHTML =
-      "<p>No demonstration listings matched that search. Try Reading, Oxford, Bristol, London or a sample postcode such as RG1.</p>";
-    return;
-  }
-
-  results.innerHTML = "<h3>Demonstration results</h3>" +
-    matches.map(item =>
-      `<div class="result-card">
-        <h3>${item.name}</h3>
-        <p>${item.category}</p>
-        <p>${item.town} · ${item.postcode}</p>
-        <small>Fictional example — not a real business.</small>
-      </div>`
-    ).join("");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-document.getElementById("search-button").addEventListener("click", () => {
-  showResults(input.value, null);
-});
+function getValue(item, names) {
+  for (const name of names) {
+    if (item[name] !== undefined && item[name] !== null && item[name] !== "") {
+      return item[name];
+    }
+  }
+  return "";
+}
 
+function extractRecords(data) {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    for (const key of ["data","results","funeral_directors","funeralDirectors","items"]) {
+      if (Array.isArray(data[key])) return data[key];
+    }
+  }
+  return [];
+}
+
+async function loadDatabase() {
+  results.innerHTML = "<p>Connecting to the UK funeral director database...</p>";
+  try {
+    const response = await fetch(API);
+    if (!response.ok) throw new Error("Database returned " + response.status);
+    const data = await response.json();
+    funeralDirectors = extractRecords(data);
+    if (!funeralDirectors.length) {
+      throw new Error("The data format needs checking.");
+    }
+    results.innerHTML = "<p>Database connected. " +
+      funeralDirectors.length +
+      " funeral director records loaded.</p>";
+  } catch (error) {
+    loadError = error.message;
+    results.innerHTML =
+      "<p>The live database could not be connected from this website yet. " +
+      "This may be due to browser access restrictions. We will set up a secure connection next.</p>" +
+      "<p>You can still use the other website sections.</p>";
+  }
+}
+
+function searchDirectors() {
+  const term = input.value.trim().toLowerCase();
+
+  if (!term) {
+    results.innerHTML = "<p>Please enter a town, city or postcode.</p>";
+    return;
+  }
+
+  if (!funeralDirectors.length) {
+    results.innerHTML =
+      "<p>The live database is not connected yet. Please try again later.</p>";
+    return;
+  }
+
+  const matches = funeralDirectors.filter(item => {
+    const searchable = [
+      getValue(item,["name","business_name","company_name","funeral_director"]),
+      getValue(item,["town","city","locality"]),
+      getValue(item,["postcode","post_code"]),
+      getValue(item,["address","address1","address_line_1"])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(term);
+  }).slice(0,30);
+
+  if (!matches.length) {
+    results.innerHTML = "<p>No funeral directors found for that search. Try a town or postcode.</p>";
+    return;
+  }
+
+  results.innerHTML = "<h3>Funeral directors found</h3>" +
+    matches.map(item => {
+      const name = getValue(item,["name","business_name","company_name","funeral_director"]);
+      const town = getValue(item,["town","city","locality"]);
+      const postcode = getValue(item,["postcode","post_code"]);
+      const phone = getValue(item,["phone","telephone","phone_number"]);
+      const website = getValue(item,["website","url","web_address"]);
+      const address = getValue(item,["address","address1","address_line_1"]);
+
+      let websiteLink = "";
+      if (website) {
+        try {
+          const url = new URL(website.startsWith("http") ? website : "https://" + website);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            websiteLink = `<p><a href="${escapeHTML(url.href)}" target="_blank" rel="noopener">Visit website</a></p>`;
+          }
+        } catch(e) {}
+      }
+
+      return `<div class="result-card">
+        <h3>${escapeHTML(name || "Funeral Director")}</h3>
+        <p>${escapeHTML(address)} ${escapeHTML(town)} ${escapeHTML(postcode)}</p>
+        ${phone ? `<p>Telephone: ${escapeHTML(phone)}</p>` : ""}
+        ${websiteLink}
+      </div>`;
+    }).join("");
+}
+
+searchButton.addEventListener("click", searchDirectors);
 input.addEventListener("keydown", event => {
-  if (event.key === "Enter") showResults(input.value, null);
+  if (event.key === "Enter") searchDirectors();
 });
 
 document.querySelectorAll("[data-category]").forEach(button => {
   button.addEventListener("click", () => {
-    input.value = "";
-    showResults("", button.dataset.category);
-    results.scrollIntoView({behavior:"smooth", block:"nearest"});
+    if (button.dataset.category === "Funeral Directors") {
+      input.value = "";
+      results.innerHTML = "<p>Enter a town, city or postcode to find funeral directors.</p>";
+      input.focus();
+    } else {
+      results.innerHTML = "<p>" + escapeHTML(button.dataset.category) +
+        " listings will be added in a later stage.</p>";
+    }
   });
 });
+
+loadDatabase();
 </script>
 
 </body>
