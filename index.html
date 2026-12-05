@@ -45,7 +45,7 @@ footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:
 <body>
 <header><h1 class="logo">BEST GOODBYES</h1><p>Care, guidance and support when it matters most</p></header>
 <nav>
-<a href="#directory">Find Services</a><a href="#florists">Florists</a><a href="#celebrants">Celebrants</a><a href="#transport">Transport</a><a href="#join">List Your Business</a><a href="#support">Bereavement Support</a><a href="#admin">Administrator</a>
+<a href="#directory">Find Services</a><a href="#florists">Florists</a><a href="#celebrants">Celebrants</a><a href="#transport">Transport</a><a href="#what-to-wear">What Should I Wear?</a><a href="#join">List Your Business</a><a href="#support">Bereavement Support</a><a href="#admin">Administrator</a>
 </nav>
 <div class="hero"><h2>Helping you find the right support</h2><p>Discover funeral directors, funeral flowers and helpful services throughout England, Scotland, Wales and Northern Ireland.</p><p><a class="action-link" href="#directory">Explore Best Goodbyes</a></p></div>
 <main>
@@ -53,7 +53,7 @@ footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:
 <h2 class="heading">Find Funeral Services</h2><p class="subheading">Search for funeral directors and services by town, city or postcode.</p>
 <div class="panel"><h3>Funeral Director Search</h3><div class="search-area"><input id="location-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="search-button">Search</button></div><div id="search-results" aria-live="polite"></div><p class="status">Funeral director information is supplied by FuneralFinder. Please confirm details directly with the business.</p></div>
 <div class="panel"><h3>Explore Our Service Categories</h3><div class="service-grid">
-<div class="service-card"><button onclick="goTo('directory')">Funeral Directors</button></div><div class="service-card"><button onclick="goTo('florists')">Funeral Florists</button></div><div class="service-card"><button onclick="goTo('celebrants')">Celebrants</button></div><div class="service-card"><button onclick="goTo('transport')">Funeral Transport</button></div><div class="service-card"><button onclick="showComingSoon('Crematoriums')">Crematoriums</button></div><div class="service-card"><button onclick="showComingSoon('Burial Services')">Burial Services</button></div><div class="service-card"><button onclick="showComingSoon('Funeral Stationery')">Funeral Stationery</button></div><div class="service-card"><button onclick="goTo('support')">Bereavement Support</button></div>
+<div class="service-card"><button onclick="goTo('directory')">Funeral Directors</button></div><div class="service-card"><button onclick="goTo('florists')">Funeral Florists</button></div><div class="service-card"><button onclick="goTo('celebrants')">Celebrants</button></div><div class="service-card"><button onclick="goTo('transport')">Funeral Transport</button></div><div class="service-card"><button onclick="goTo('what-to-wear')">What Should I Wear?</button></div><div class="service-card"><button onclick="showComingSoon('Crematoriums')">Crematoriums</button></div><div class="service-card"><button onclick="showComingSoon('Burial Services')">Burial Services</button></div><div class="service-card"><button onclick="showComingSoon('Funeral Stationery')">Funeral Stationery</button></div><div class="service-card"><button onclick="goTo('support')">Bereavement Support</button></div>
 </div><div id="category-message" aria-live="polite"></div></div>
 </section>
 <section id="florists">
@@ -66,6 +66,25 @@ footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:
 <div class="panel"><h3>Search Approved Celebrants</h3><div class="search-area"><input id="celebrant-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="celebrant-search-button">Search celebrants</button></div><div id="celebrant-results" aria-live="polite"><p>Loading approved celebrant listings...</p></div></div></section>
 <section id="transport"><h2 class="heading">Funeral Transport</h2><p class="subheading">Find approved funeral transport providers, including traditional hearses and other specialist vehicles.</p>
 <div class="panel"><h3>Search Approved Funeral Transport</h3><div class="search-area"><input id="transport-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="transport-search-button">Search transport</button></div><div id="transport-results" aria-live="polite"><p>Loading approved transport listings...</p></div></div></section>
+<section id="what-to-wear">
+<h2 class="heading">What Should I Wear?</h2>
+<p class="subheading">A little guidance to help you feel comfortable, respectful and confident when attending a funeral.</p>
+<div class="panel">
+<p class="notice"><strong>First, follow the family's wishes.</strong> If the family has requested a particular colour, style or theme, that dress code should always take priority. There is no single rule that suits every funeral.</p>
+<div class="form-grid">
+<div class="field"><label for="wear-person">Who are you choosing an outfit for?</label><select id="wear-person"><option value="adult">An adult</option><option value="man">A man</option><option value="woman">A woman</option><option value="child">A child</option></select></div>
+<div class="field"><label for="wear-style">What style would you prefer?</label><select id="wear-style"><option value="traditional">Traditional and formal</option><option value="smart">Smart and understated</option><option value="colour">A little colour or a personal touch</option><option value="casual">Relaxed / less formal</option></select></div>
+<div class="field"><label for="wear-season">What is the weather likely to be?</label><select id="wear-season"><option value="mild">Mild or changeable</option><option value="summer">Warm or summer</option><option value="winter">Cold or winter</option><option value="wet">Wet or windy</option></select></div>
+</div>
+<button class="primary" type="button" id="wear-advice-button">Show outfit suggestions</button>
+<div id="wear-advice" aria-live="polite" class="result-card"><h3>Helpful funeral clothing guidance</h3><p>Choose the options above and we'll suggest a respectful outfit. Remember, the family's dress code comes first.</p></div>
+</div>
+<div class="panel"><h3>Find Clothing Shops Near You</h3><p>Looking for an outfit, shoes, a hat or accessories? Enter a town, city or postcode to find nearby clothing shops using Google Maps.</p>
+<div class="search-area"><input id="clothing-shop-location" type="search" placeholder="Enter town, city or postcode"><button class="primary" type="button" id="clothing-shop-search">Find clothing shops</button></div>
+<div id="clothing-shop-results" aria-live="polite"><p class="status">Search results open in Google Maps, where you can check shops, directions and opening times.</p></div>
+</div>
+<div class="info-grid"><div class="info-card"><h3>Clothing and retailers</h3><p>Clothing shops and retailers can advertise on Best Goodbyes and help visitors find suitable outfits.</p><a href="#join">List your business</a></div><div class="info-card"><h3>Shoes and accessories</h3><p>Simple, comfortable shoes and understated accessories are often a practical choice.</p></div><div class="info-card"><h3>Be comfortable</h3><p>Choose something respectful that you can comfortably wear throughout the service and any gathering afterwards.</p></div></div>
+</section>
 <section id="join"><h2 class="heading">List Your Business</h2><p class="subheading">Apply to join the Best Goodbyes directory. All applications are reviewed before publication.</p>
 <div class="panel"><p class="notice">Your application will be saved as pending and will not appear publicly until approved by Best Goodbyes.</p>
 <form id="business-form"><div class="form-grid">
@@ -96,6 +115,38 @@ const SUPABASE_KEY = "sb_publishable_NGqyFQIkK0HK7Z05ckNjdQ_yGClp9HL";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const FUNERAL_API = "https://funeralfinder.org/api/v1/funeral-directors.json";
 let funeralDirectors = [];
+
+
+function showWhatToWearAdvice(){
+ const person=document.getElementById("wear-person").value;
+ const style=document.getElementById("wear-style").value;
+ const season=document.getElementById("wear-season").value;
+ let outfit="A neat, modest outfit in a dark or muted colour is usually a safe choice. A smart jacket, shirt or blouse, tailored trousers or a simple dress, and clean shoes can work well.";
+ if(style==="traditional")outfit="Choose a traditional, formal look: a dark suit or smart jacket with tailored trousers, or a simple dark dress or skirt with a smart top. Keep accessories understated and shoes tidy.";
+ if(style==="smart")outfit="Aim for smart and understated rather than overly casual: a plain shirt, blouse, knitwear or jacket with smart trousers or a simple skirt or dress. Muted colours are a thoughtful option.";
+ if(style==="colour")outfit="A gentle touch of colour can be appropriate, such as a coloured tie, scarf, blouse or accessory. Check whether the family has requested a particular colour or asked guests to avoid black.";
+ if(style==="casual")outfit="If the family has said the service is relaxed, choose clean, tidy and comfortable clothing such as smart trousers and a plain top or jumper. Avoid very casual, slogan-covered or overly revealing clothing unless the family has requested something different.";
+ if(person==="child")outfit+=" For a child, prioritise comfort and practical clothing. A neat top with trousers, a simple dress or a smart jumper is usually suitable; bring an extra layer if needed.";
+ if(person==="man")outfit+=" For a man, a suit is not essential unless requested; a collared shirt, smart trousers and clean shoes can be enough.";
+ if(person==="woman")outfit+=" For a woman, a dress, skirt or smart trousers with a blouse or top are all suitable options. Choose something comfortable for sitting, standing and walking.";
+ let weather="";
+ if(season==="summer")weather=" In warm weather, lighter breathable fabrics are helpful; keep the outfit respectful and consider a light layer for indoor venues.";
+ if(season==="winter")weather=" In cold weather, add a warm coat, scarf or other layers. Choose shoes with a good grip if paths may be icy.";
+ if(season==="wet")weather=" For wet or windy weather, take a weatherproof coat or umbrella and choose practical shoes with a good grip.";
+ if(season==="mild")weather=" For changeable weather, a smart extra layer or coat is useful, especially if any part of the service is outdoors.";
+ document.getElementById("wear-advice").innerHTML="<h3>Your outfit suggestions</h3><p>"+escapeHTML(outfit+weather)+"</p><p class='notice'><strong>A gentle reminder:</strong> The family's wishes, cultural or religious customs, and any instructions from the funeral organiser come first. If you are unsure, it is perfectly fine to ask.</p>";
+}
+function findClothingShops(){
+ const location=document.getElementById("clothing-shop-location").value.trim();
+ const results=document.getElementById("clothing-shop-results");
+ if(!location){results.innerHTML="<p class='notice'>Please enter a town, city or postcode first.</p>";return;}
+ const query="clothing shops, formalwear, shoes and accessories near "+location;
+ const url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+ results.innerHTML="<p>Opening nearby clothing shops for <strong>"+escapeHTML(location)+"</strong> in Google Maps.</p><p><a class='action-link' href='"+url+"' target='_blank' rel='noopener'>View clothing shops in Google Maps</a></p>";
+}
+document.getElementById("wear-advice-button").addEventListener("click",showWhatToWearAdvice);
+document.getElementById("clothing-shop-search").addEventListener("click",findClothingShops);
+document.getElementById("clothing-shop-location").addEventListener("keydown",e=>{if(e.key==="Enter")findClothingShops();});
 
 function goTo(id){const section=document.getElementById(id);if(section)section.scrollIntoView({behavior:"smooth"});}
 function showComingSoon(category){document.getElementById("category-message").innerHTML="<p class='notice'>"+escapeHTML(category)+" listings are planned for a future stage of Best Goodbyes.</p>";goTo("directory");}
