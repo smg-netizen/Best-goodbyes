@@ -104,7 +104,7 @@ function getValue(item,names){for(const name of names){if(item[name]!==undefined
 function extractRecords(data){if(Array.isArray(data))return data;if(data&&typeof data==="object"){for(const key of ["data","results","funeral_directors","funeralDirectors","items"]){if(Array.isArray(data[key]))return data[key];}}return [];}
 function makeWebsiteLink(value){if(!value)return "";try{const u=new URL(value.startsWith("http")?value:"https://"+value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch(e){return "";}}
 function makePhoneLink(value){if(!value)return "";const p=String(value).trim().replace(/[^\d+]/g,"");return /\d/.test(p)?"tel:"+p:"";}
-function makeMapsLink(name,address,postcode){const q=[name,address,postcode].filter(Boolean).join(", ");return q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):"";}
+function makeMapsLink(name,address,postcode){const destination=[name,address,postcode].filter(Boolean).join(", ");return destination?"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(destination):"";}
 function googleMapsSearch(type,term){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(type+" near "+term+", UK");}
 
 async function loadFuneralDirectors(){
