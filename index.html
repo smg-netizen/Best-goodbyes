@@ -182,7 +182,7 @@ function renderBusinessCards(matches,type){
 }
 async function loadApprovedBusinesses(type,outputId,windowName){
  const out=document.getElementById(outputId);out.innerHTML="<p>Loading approved listings...</p>";
- const {data,error}=await sb.from("businesses").select("*").eq("status","approved");
+ const {data,error}=await sb.from("businesses").select("*").ilike("status","approved");
  if(error){out.innerHTML="<p>Approved listings are temporarily unavailable. Please try again later.</p>";return;}
  const matches=(data||[]).filter(x=>String(x.business_type||"").toLowerCase().includes(type.toLowerCase()));
  window[windowName]=matches;out.innerHTML=matches.length?renderBusinessCards(matches,type):`<p>No approved ${escapeHTML(type)} listings have been added yet. Enter a location to search Google Maps.</p>`;
@@ -227,7 +227,7 @@ document.getElementById("admin-login").addEventListener("click",async()=>{
 });
 async function loadPendingApplications(){
  const out=document.getElementById("pending-applications");out.innerHTML="<p>Loading applications...</p>";
- const {data,error}=await sb.from("businesses").select("*").eq("status","pending").order("created_at",{ascending:true});
+ const {data,error}=await sb.from("businesses").select("*").ilike("status","pending").order("created_at",{ascending:true});
  if(error){out.innerHTML="<p class='notice'>Could not load applications: "+escapeHTML(error.message)+"</p>";return;}
  if(!data||!data.length){out.innerHTML="<p>No pending applications at present.</p>";return;}
  out.innerHTML=data.map(x=>`<div class="result-card"><h3>${escapeHTML(x.business_name)}</h3><p><strong>Type:</strong> ${escapeHTML(x.business_type||"")}</p><p><strong>Contact:</strong> ${escapeHTML(x.contact_name||"")}</p><p><strong>Email:</strong> ${escapeHTML(x.email||"")}</p><p><strong>Phone:</strong> ${escapeHTML(x.phone||"")}</p><p><strong>Address:</strong> ${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p><p>${escapeHTML(x.description||"")}</p><button class="gold-button" data-approve="${escapeHTML(x.id)}">Approve</button> <button class="primary" data-reject="${escapeHTML(x.id)}">Reject</button></div>`).join("");
