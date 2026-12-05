@@ -58,7 +58,7 @@ footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:
 <div class="panel"><h3>Explore Our Service Categories</h3><div class="service-grid">
 <div class="service-card"><button onclick="goTo('directory')">Funeral Directors</button></div>
 <div class="service-card"><button onclick="goTo('florists')">Funeral Florists</button></div>
-<div class="service-card"><button onclick="showComingSoon('Funeral Celebrants')">Celebrants</button></div>
+<div class="service-card"><button onclick="goTo('celebrants')">Celebrants</button></div>
 <div class="service-card"><button onclick="showComingSoon('Funeral Transport')">Funeral Transport</button></div>
 <div class="service-card"><button onclick="showComingSoon('Crematoriums')">Crematoriums</button></div>
 <div class="service-card"><button onclick="showComingSoon('Burial Services')">Burial Services</button></div>
@@ -73,7 +73,20 @@ footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:
 <div class="panel"><h3>Search Approved Funeral Florists</h3><div class="search-area"><input id="florist-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="florist-search-button">Search florists</button></div><div id="florist-results" aria-live="polite"><p>Loading approved florist listings...</p></div></div>
 <div class="info-grid"><div class="info-card"><h3>Funeral Wreaths</h3><p>Traditional and personalised wreaths.</p></div><div class="info-card"><h3>Casket Tributes</h3><p>Floral arrangements to reflect a loved one's life.</p></div><div class="info-card"><h3>Personal Flowers</h3><p>Bespoke bouquets and meaningful floral designs.</p></div></div>
 </section>
-
+<section id="celebrants">
+  <h2 class="heading">Funeral Celebrants</h2>
+  <p class="subheading">Find caring, professional celebrants to help create a personal and meaningful funeral service.</p>
+  <div class="panel">
+    <h3>Search Approved Celebrants</h3>
+    <div class="search-area">
+      <input id="celebrant-search" type="search" placeholder="Enter town, city or postcode">
+      <button class="primary" id="celebrant-search-button">Search celebrants</button>
+    </div>
+    <div id="celebrant-results" aria-live="polite">
+      <p>Loading approved celebrant listings...</p>
+    </div>
+  </div>
+</section>
 <section id="join"><h2 class="heading">List Your Business</h2><p class="subheading">Apply to join the Best Goodbyes directory. All applications are reviewed before publication.</p>
 <div class="panel"><p class="notice">Your application will be saved securely as pending and will not appear publicly until approved by Best Goodbyes.</p>
 <form id="business-form"><div class="form-grid">
@@ -156,6 +169,32 @@ function searchFlorists(){
  if(!matches.length){out.innerHTML="<p>No approved florist listings found for that location yet.</p>";return;}
  out.innerHTML=matches.map(x=>`<div class="result-card"><h3>${escapeHTML(x.business_name)}</h3><p>${escapeHTML(x.description||"")}</p><p>${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>${x.phone?`<p>Telephone: ${escapeHTML(x.phone)}</p>`:""}</div>`).join("");
 }
+ async function loadApprovedCelebrants(){
+ const out=document.getElementById("celebrant-results");
+ const {data,error}=await sb.from("businesses").select("*").eq("status","approved");
+ if(error){
+  out.innerHTML="<p>Approved celebrant listings are temporarily unavailable.</p>";
+  return;
+ }
+ const celebrants=(data||[]).filter(x=>String(x.business_type||"").toLowerCase().includes("celebrant"));
+ window.approvedCelebrants=celebrants;
+ out.innerHTML=celebrants.length
+ ? celebrants.map(x=>`<div class="result-card"><h3>${escapeHTML(x.business_name)}</h3><p>${escapeHTML(x.description||"")}</p><p>${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>${x.phone?`<p>Telephone: ${escapeHTML(x.phone)}</p>`:""}<div class="contact-actions">${x.phone?`<a class="action-link" href="${escapeHTML(makePhoneLink(x.phone))}">Call now</a>`:""}${x.website?`<a class="action-link" href="${escapeHTML(makeWebsiteLink(x.website))}" target="_blank" rel="noopener">Visit website</a>`:""}</div></div>`).join("")
+ : "<p>No approved celebrant listings have been added yet. Please check back as the directory grows.</p>";
+}
+
+function searchCelebrants(){
+ const term=document.getElementById("celebrant-search").value.trim().toLowerCase();
+ const out=document.getElementById("celebrant-results");
+ if(!term){out.innerHTML="<p>Please enter a town, city or postcode.</p>";return;}
+ const matches=(window.approvedCelebrants||[]).filter(x=>[x.business_name,x.address,x.postcode,x.description].join(" ").toLowerCase().includes(term));
+ out.innerHTML=matches.length
+ ? matches.map(x=>`<div class="result-card"><h3>${escapeHTML(x.business_name)}</h3><p>${escapeHTML(x.description||"")}</p><p>${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>${x.phone?`<p>Telephone: ${escapeHTML(x.phone)}</p>`:""}</div>`).join("")
+ : "<p>No approved celebrants found for that location yet.</p>";
+}
+
+document.getElementById("celebrant-search-button").addEventListener("click",searchCelebrants);
+document.getElementById("celebrant-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchCelebrants();});
 document.getElementById("florist-search-button").addEventListener("click",searchFlorists);
 document.getElementById("florist-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchFlorists();});
 
@@ -214,7 +253,7 @@ async function updateApplication(id,status){
 document.getElementById("refresh-applications").addEventListener("click",loadPendingApplications);
 document.getElementById("admin-logout").addEventListener("click",async()=>{await sb.auth.signOut();document.getElementById("admin-message").textContent="You have signed out.";checkAdminSession();});
 sb.auth.onAuthStateChange(()=>{setTimeout(checkAdminSession,0);});
-loadFuneralDirectors();loadApprovedFlorists();checkAdminSession();
+loadFuneralDirectors();loadApprovedFlorists();loadApprovedCelebrants();checkAdminSession();
 </script>
 </body>
 </html>
