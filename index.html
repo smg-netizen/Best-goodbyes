@@ -8,17 +8,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#10233f;--navy2:#1b3555;--gold:#d6b46a;--cream:#f8f5ed;--ink:#263449;--muted:#687487}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
 header,footer{background:var(--navy);color:white;text-align:center;padding:28px 15px;border-bottom:4px solid var(--gold)}
 .logo,footer strong{color:var(--gold);font-family:Georgia,serif;letter-spacing:3px;font-size:clamp(30px,7vw,46px);margin:0}
 nav{background:var(--navy2);padding:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:17px}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
+nav a{color:white;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
 .hero{background:linear-gradient(90deg,rgba(16,35,63,.95),rgba(16,35,63,.65)),url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1500&q=85") center/cover;color:white;text-align:center;padding:70px 20px}
-.hero h2{color:var(--gold);font:clamp(27px,5vw,40px) Georgia,serif}
-.hero p{max-width:650px;margin:15px auto}
+.hero h2{color:var(--gold);font:clamp(27px,5vw,40px) Georgia,serif}.hero p{max-width:650px;margin:15px auto}
 section{max-width:1100px;margin:auto;padding:35px 18px}
 .heading{text-align:center;color:var(--navy);font:29px Georgia,serif}
 .subheading{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 25px}
@@ -37,142 +34,43 @@ button{cursor:pointer;padding:12px 18px;border-radius:7px;font-size:15px;font-we
 .contact-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .action-link{display:inline-block;background:var(--navy);color:var(--gold)!important;border:1px solid var(--gold);border-radius:7px;padding:9px 12px;text-decoration:none;font-size:14px}
 .notice{background:#f8f1df;border-left:4px solid var(--gold);padding:14px;border-radius:5px;font-size:14px}
-.status{color:var(--muted);font-size:14px}
-.form-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.status{color:var(--muted);font-size:14px}.form-grid{display:grid;grid-template-columns:1fr;gap:13px}
 .field label{display:block;font-weight:bold;color:var(--navy);margin-bottom:5px}
-.field textarea{min-height:100px}
-.photo-banner{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin:12px 0}
+.field textarea{min-height:100px}.admin-box{border:2px solid var(--gold)}.hidden{display:none!important}
 .info-card a{color:#173e68;font-weight:bold}
-.admin-box{border:2px solid var(--gold)}
-.hidden{display:none!important}
-footer{border-top:4px solid var(--gold);border-bottom:0}
-footer strong{font-size:23px}
-@media(min-width:650px){
-.service-grid{grid-template-columns:repeat(4,1fr)}
-.info-grid{grid-template-columns:repeat(3,1fr)}
-.form-grid{grid-template-columns:1fr 1fr}
-.field.full{grid-column:1/-1}
-}
+footer{border-top:4px solid var(--gold);border-bottom:0}footer strong{font-size:23px}
+@media(min-width:650px){.service-grid{grid-template-columns:repeat(4,1fr)}.info-grid{grid-template-columns:repeat(3,1fr)}.form-grid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}}
 </style>
 </head>
 <body>
-
-<header>
-<h1 class="logo">BEST GOODBYES</h1>
-<p>Care, guidance and support when it matters most</p>
-</header>
-
+<header><h1 class="logo">BEST GOODBYES</h1><p>Care, guidance and support when it matters most</p></header>
 <nav>
-<a href="#directory">Find Services</a>
-<a href="#florists">Florists</a>
-<a href="#celebrants">Celebrants</a>
-<a href="#transport">Transport</a>
-<a href="#join">List Your Business</a>
-<a href="#support">Bereavement Support</a>
-<a href="#admin">Administrator</a>
+<a href="#directory">Find Services</a><a href="#florists">Florists</a><a href="#celebrants">Celebrants</a><a href="#transport">Transport</a><a href="#join">List Your Business</a><a href="#support">Bereavement Support</a><a href="#admin">Administrator</a>
 </nav>
-
-<div class="hero">
-<h2>Helping you find the right support</h2>
-<p>Discover funeral directors, funeral flowers and helpful services throughout England, Scotland, Wales and Northern Ireland.</p>
-<p><a class="action-link" href="#directory">Explore Best Goodbyes</a></p>
-</div>
-
+<div class="hero"><h2>Helping you find the right support</h2><p>Discover funeral directors, funeral flowers and helpful services throughout England, Scotland, Wales and Northern Ireland.</p><p><a class="action-link" href="#directory">Explore Best Goodbyes</a></p></div>
 <main>
-
 <section id="directory">
-<h2 class="heading">Find Funeral Services</h2>
-<p class="subheading">Search for funeral directors and services by town, city or postcode.</p>
-
-<div class="panel">
-<h3>Funeral Director Search</h3>
-<div class="search-area">
-<input id="location-search" type="search" placeholder="Enter town, city or postcode">
-<button class="primary" id="search-button">Search</button>
-</div>
-<div id="search-results" aria-live="polite"></div>
-<p class="status">Funeral director information is supplied by FuneralFinder. Please confirm details directly with the business.</p>
-</div>
-
-<div class="panel">
-<h3>Explore Our Service Categories</h3>
-<div class="service-grid">
-<div class="service-card"><button onclick="goTo('directory')">Funeral Directors</button></div>
-<div class="service-card"><button onclick="goTo('florists')">Funeral Florists</button></div>
-<div class="service-card"><button onclick="goTo('celebrants')">Celebrants</button></div>
-<div class="service-card"><button onclick="goTo('transport')">Funeral Transport</button></div>
-<div class="service-card"><button onclick="showComingSoon('Crematoriums')">Crematoriums</button></div>
-<div class="service-card"><button onclick="showComingSoon('Burial Services')">Burial Services</button></div>
-<div class="service-card"><button onclick="showComingSoon('Funeral Stationery')">Funeral Stationery</button></div>
-<div class="service-card"><button onclick="goTo('support')">Bereavement Support</button></div>
-</div>
-<div id="category-message" aria-live="polite"></div>
-</div>
+<h2 class="heading">Find Funeral Services</h2><p class="subheading">Search for funeral directors and services by town, city or postcode.</p>
+<div class="panel"><h3>Funeral Director Search</h3><div class="search-area"><input id="location-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="search-button">Search</button></div><div id="search-results" aria-live="polite"></div><p class="status">Funeral director information is supplied by FuneralFinder. Please confirm details directly with the business.</p></div>
+<div class="panel"><h3>Explore Our Service Categories</h3><div class="service-grid">
+<div class="service-card"><button onclick="goTo('directory')">Funeral Directors</button></div><div class="service-card"><button onclick="goTo('florists')">Funeral Florists</button></div><div class="service-card"><button onclick="goTo('celebrants')">Celebrants</button></div><div class="service-card"><button onclick="goTo('transport')">Funeral Transport</button></div><div class="service-card"><button onclick="showComingSoon('Crematoriums')">Crematoriums</button></div><div class="service-card"><button onclick="showComingSoon('Burial Services')">Burial Services</button></div><div class="service-card"><button onclick="showComingSoon('Funeral Stationery')">Funeral Stationery</button></div><div class="service-card"><button onclick="goTo('support')">Bereavement Support</button></div>
+</div><div id="category-message" aria-live="polite"></div></div>
 </section>
-
 <section id="florists">
-<h2 class="heading">Funeral Florists and Flowers</h2>
-<p class="subheading">Find florists who can help with floral tributes, wreaths, sprays and personal arrangements.</p>
-<img class="photo-banner" src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1200&q=85" alt="Floral arrangements">
-<div class="panel">
-<h3>Search Approved Funeral Florists</h3>
-<div class="search-area">
-<input id="florist-search" type="search" placeholder="Enter town, city or postcode">
-<button class="primary" id="florist-search-button">Search florists</button>
-</div>
-<div id="florist-results" aria-live="polite"><p>Loading approved florist listings...</p></div>
-</div>
-<div class="info-grid">
-<div class="info-card"><h3>Funeral Wreaths</h3><p>Traditional and personalised wreaths.</p></div>
-<div class="info-card"><h3>Casket Tributes</h3><p>Floral arrangements to reflect a loved one's life.</p></div>
-<div class="info-card"><h3>Personal Flowers</h3><p>Bespoke bouquets and meaningful floral designs.</p></div>
-</div>
+<h2 class="heading">Funeral Florists and Flowers</h2><p class="subheading">Find florists who can help with floral tributes, wreaths, sprays and personal arrangements.</p>
+<img class="photo-banner" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px" src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1200&q=85" alt="Floral arrangements">
+<div class="panel"><h3>Search Approved Funeral Florists</h3><div class="search-area"><input id="florist-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="florist-search-button">Search florists</button></div><div id="florist-results" aria-live="polite"><p>Loading approved florist listings...</p></div></div>
+<div class="info-grid"><div class="info-card"><h3>Funeral Wreaths</h3><p>Traditional and personalised wreaths.</p></div><div class="info-card"><h3>Casket Tributes</h3><p>Floral arrangements to reflect a loved one's life.</p></div><div class="info-card"><h3>Personal Flowers</h3><p>Bespoke bouquets and meaningful floral designs.</p></div></div>
 </section>
-
-<section id="celebrants">
-<h2 class="heading">Funeral Celebrants</h2>
-<p class="subheading">Find caring, professional celebrants to help create a personal and meaningful funeral service.</p>
-<div class="panel">
-<h3>Search Approved Celebrants</h3>
-<div class="search-area">
-<input id="celebrant-search" type="search" placeholder="Enter town, city or postcode">
-<button class="primary" id="celebrant-search-button">Search celebrants</button>
-</div>
-<div id="celebrant-results" aria-live="polite"><p>Loading approved celebrant listings...</p></div>
-</div>
-</section>
-
-<section id="transport">
-<h2 class="heading">Funeral Transport</h2>
-<p class="subheading">Find approved funeral transport providers, including traditional hearses and other specialist vehicles.</p>
-<div class="panel">
-<h3>Search Approved Funeral Transport</h3>
-<div class="search-area">
-<input id="transport-search" type="search" placeholder="Enter town, city or postcode">
-<button class="primary" id="transport-search-button">Search transport</button>
-</div>
-<div id="transport-results" aria-live="polite"><p>Loading approved transport listings...</p></div>
-</div>
-</section>
-
-<section id="join">
-<h2 class="heading">List Your Business</h2>
-<p class="subheading">Apply to join the Best Goodbyes directory. All applications are reviewed before publication.</p>
-<div class="panel">
-<p class="notice">Your application will be saved as pending and will not appear publicly until approved by Best Goodbyes.</p>
-<form id="business-form">
-<div class="form-grid">
+<section id="celebrants"><h2 class="heading">Funeral Celebrants</h2><p class="subheading">Find caring, professional celebrants to help create a personal and meaningful funeral service.</p>
+<div class="panel"><h3>Search Approved Celebrants</h3><div class="search-area"><input id="celebrant-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="celebrant-search-button">Search celebrants</button></div><div id="celebrant-results" aria-live="polite"><p>Loading approved celebrant listings...</p></div></div></section>
+<section id="transport"><h2 class="heading">Funeral Transport</h2><p class="subheading">Find approved funeral transport providers, including traditional hearses and other specialist vehicles.</p>
+<div class="panel"><h3>Search Approved Funeral Transport</h3><div class="search-area"><input id="transport-search" type="search" placeholder="Enter town, city or postcode"><button class="primary" id="transport-search-button">Search transport</button></div><div id="transport-results" aria-live="polite"><p>Loading approved transport listings...</p></div></div></section>
+<section id="join"><h2 class="heading">List Your Business</h2><p class="subheading">Apply to join the Best Goodbyes directory. All applications are reviewed before publication.</p>
+<div class="panel"><p class="notice">Your application will be saved as pending and will not appear publicly until approved by Best Goodbyes.</p>
+<form id="business-form"><div class="form-grid">
 <div class="field"><label for="business-name">Business name</label><input id="business-name" required></div>
-<div class="field">
-<label for="business-type">Business type</label>
-<select id="business-type" required>
-<option value="Florist">Funeral florist</option>
-<option value="Funeral Director">Funeral director</option>
-<option value="Celebrant">Celebrant</option>
-<option value="Transport">Funeral transport</option>
-<option value="Other">Other funeral service</option>
-</select>
-</div>
+<div class="field"><label for="business-type">Business type</label><select id="business-type" required><option value="Florist">Funeral florist</option><option value="Funeral Director">Funeral director</option><option value="Celebrant">Celebrant</option><option value="Transport">Funeral transport</option><option value="Other">Other funeral service</option></select></div>
 <div class="field"><label for="contact-name">Contact person's name</label><input id="contact-name" required></div>
 <div class="field"><label for="business-email">Email address</label><input id="business-email" type="email" required></div>
 <div class="field"><label for="business-phone">Telephone number</label><input id="business-phone" type="tel"></div>
@@ -180,77 +78,17 @@ footer strong{font-size:23px}
 <div class="field full"><label for="business-address">Full business address</label><input id="business-address"></div>
 <div class="field full"><label for="business-website">Website address</label><input id="business-website" type="url" placeholder="https://"></div>
 <div class="field full"><label for="business-description">Business description and services</label><textarea id="business-description"></textarea></div>
-</div>
-<p class="notice">Please do not submit sensitive personal information. Photo uploads will be added in a later stage.</p>
-<button class="primary" type="submit">Submit business application</button>
-</form>
-<div id="application-message" aria-live="polite"></div>
-</div>
-</section>
-
-<section id="reviews">
-<h2 class="heading">Customer Reviews</h2>
-<div class="panel">
-<h3>Verified Customer Reviews</h3>
-<p>We plan to accept 1–5 star reviews from verified customers only. Review verification and publishing are not active yet.</p>
-</div>
-</section>
-
-<section id="support">
-<h2 class="heading">Bereavement Support</h2>
-<p class="subheading">Helpful organisations for anyone experiencing grief or needing someone to talk to.</p>
-<div class="info-grid">
-<div class="info-card"><h3>Samaritans</h3><p>Someone to talk to, day or night.</p><a href="https://www.samaritans.org/" target="_blank" rel="noopener">Visit Samaritans</a></div>
-<div class="info-card"><h3>Cruse Bereavement Support</h3><p>Support after a bereavement.</p><a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Visit Cruse</a></div>
-<div class="info-card"><h3>At a Loss</h3><p>Find bereavement support in the UK.</p><a href="https://www.ataloss.org/" target="_blank" rel="noopener">Visit At a Loss</a></div>
-</div>
-</section>
-
-<section id="community">
-<h2 class="heading">Community and Fundraising</h2>
-<div class="info-grid">
-<div class="info-card"><h3>Fundraising</h3><p>Discover and share fundraising campaigns.</p><strong>Coming soon</strong></div>
-<div class="info-card"><h3>Community Forum</h3><p>A welcoming place for shared experiences.</p><strong>Coming soon</strong></div>
-<div class="info-card"><h3>Awareness Events</h3><p>Discover remembrance and bereavement events.</p><strong>Coming soon</strong></div>
-</div>
-</section>
-
-<section id="about">
-<h2 class="heading">About Best Goodbyes</h2>
-<div class="panel">
-<p>Best Goodbyes brings funeral directors, independent businesses, funeral florists, useful information and bereavement support together in one accessible place.</p>
-<p>Our aim is to help people find the services and support they need throughout the United Kingdom.</p>
-</div>
-</section>
-
-<section id="admin">
-<h2 class="heading">Administrator Area</h2>
-<div class="panel admin-box">
-<p class="notice">Private area for Best Goodbyes administration. Sign in with the account created in Supabase Authentication.</p>
-<div id="admin-signed-out">
-<div class="form-grid">
-<div class="field"><label for="admin-email">Administrator email</label><input id="admin-email" type="email" autocomplete="username"></div>
-<div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password"></div>
-</div>
-<button class="primary" id="admin-login">Sign in</button>
-</div>
-<div id="admin-signed-in" class="hidden">
-<p id="admin-status"></p>
-<button class="gold-button" id="refresh-applications">Refresh applications</button>
-<button class="primary" id="admin-logout">Sign out</button>
-<div id="pending-applications"></div>
-</div>
-<div id="admin-message" aria-live="polite"></div>
-</div>
-</section>
-
+</div><p class="notice">Please do not submit sensitive personal information. Photo uploads will be added in a later stage.</p><button class="primary" type="submit">Submit business application</button></form><div id="application-message" aria-live="polite"></div></div></section>
+<section id="reviews"><h2 class="heading">Customer Reviews</h2><div class="panel"><h3>Verified Customer Reviews</h3><p>We plan to accept 1–5 star reviews from verified customers only. Review verification and publishing are not active yet.</p></div></section>
+<section id="support"><h2 class="heading">Bereavement Support</h2><p class="subheading">Helpful organisations for anyone experiencing grief or needing someone to talk to.</p>
+<div class="info-grid"><div class="info-card"><h3>Samaritans</h3><p>Someone to talk to, day or night.</p><a href="https://www.samaritans.org/" target="_blank" rel="noopener">Visit Samaritans</a></div><div class="info-card"><h3>Cruse Bereavement Support</h3><p>Support after a bereavement.</p><a href="https://www.cruse.org.uk/" target="_blank" rel="noopener">Visit Cruse</a></div><div class="info-card"><h3>At a Loss</h3><p>Find bereavement support in the UK.</p><a href="https://www.ataloss.org/" target="_blank" rel="noopener">Visit At a Loss</a></div></div></section>
+<section id="community"><h2 class="heading">Community and Fundraising</h2><div class="info-grid"><div class="info-card"><h3>Fundraising</h3><p>Discover and share fundraising campaigns.</p><strong>Coming soon</strong></div><div class="info-card"><h3>Community Forum</h3><p>A welcoming place for shared experiences.</p><strong>Coming soon</strong></div><div class="info-card"><h3>Awareness Events</h3><p>Discover remembrance and bereavement events.</p><strong>Coming soon</strong></div></div></section>
+<section id="about"><h2 class="heading">About Best Goodbyes</h2><div class="panel"><p>Best Goodbyes brings funeral directors, independent businesses, funeral florists, useful information and bereavement support together in one accessible place.</p><p>Our aim is to help people find the services and support they need throughout the United Kingdom.</p></div></section>
+<section id="admin"><h2 class="heading">Administrator Area</h2><div class="panel admin-box"><p class="notice">Private area for Best Goodbyes administration. Sign in with the account created in Supabase Authentication.</p>
+<div id="admin-signed-out"><div class="form-grid"><div class="field"><label for="admin-email">Administrator email</label><input id="admin-email" type="email" autocomplete="username"></div><div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password"></div></div><button class="primary" id="admin-login">Sign in</button></div>
+<div id="admin-signed-in" class="hidden"><p id="admin-status"></p><button class="gold-button" id="refresh-applications">Refresh applications</button><button class="primary" id="admin-logout">Sign out</button><div id="pending-applications"></div></div><div id="admin-message" aria-live="polite"></div></div></section>
 </main>
-
-<footer>
-<strong>BEST GOODBYES</strong>
-<p>Care, guidance and support when it matters most.</p>
-<small>Funeral director data supplied by FuneralFinder. Please verify details directly with providers.</small>
-</footer>
+<footer><strong>BEST GOODBYES</strong><p>Care, guidance and support when it matters most.</p><small>Funeral director data supplied by FuneralFinder. Please verify details directly with providers.</small></footer>
 
 <script>
 const SUPABASE_URL = "https://bjujnyegkzwecvqfrlsx.supabase.co";
@@ -259,83 +97,28 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const FUNERAL_API = "https://funeralfinder.org/api/v1/funeral-directors.json";
 let funeralDirectors = [];
 
-function goTo(id){
- const section=document.getElementById(id);
- if(section)section.scrollIntoView({behavior:"smooth"});
-}
-function showComingSoon(category){
- document.getElementById("category-message").innerHTML="<p class='notice'>"+escapeHTML(category)+" listings are planned for a future stage of Best Goodbyes.</p>";
- goTo("directory");
-}
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function getValue(item,names){
- for(const name of names){
-  if(item[name]!==undefined&&item[name]!==null&&item[name]!=="")return item[name];
- }
- return "";
-}
-function extractRecords(data){
- if(Array.isArray(data))return data;
- if(data&&typeof data==="object"){
-  for(const key of ["data","results","funeral_directors","funeralDirectors","items"]){
-   if(Array.isArray(data[key]))return data[key];
-  }
- }
- return [];
-}
-function makeWebsiteLink(value){
- if(!value)return "";
- try{
-  const u=new URL(value.startsWith("http")?value:"https://"+value);
-  return ["https:","http:"].includes(u.protocol)?u.href:"";
- }catch(e){return "";}
-}
-function makePhoneLink(value){
- if(!value)return "";
- const p=String(value).trim().replace(/[^\d+]/g,"");
- return /\d/.test(p)?"tel:"+p:"";
-}
-function makeMapsLink(name,address,postcode){
- const q=[name,address,postcode].filter(Boolean).join(", ");
- return q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):"";
-}
+function goTo(id){const section=document.getElementById(id);if(section)section.scrollIntoView({behavior:"smooth"});}
+function showComingSoon(category){document.getElementById("category-message").innerHTML="<p class='notice'>"+escapeHTML(category)+" listings are planned for a future stage of Best Goodbyes.</p>";goTo("directory");}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getValue(item,names){for(const name of names){if(item[name]!==undefined&&item[name]!==null&&item[name]!=="")return item[name];}return "";}
+function extractRecords(data){if(Array.isArray(data))return data;if(data&&typeof data==="object"){for(const key of ["data","results","funeral_directors","funeralDirectors","items"]){if(Array.isArray(data[key]))return data[key];}}return [];}
+function makeWebsiteLink(value){if(!value)return "";try{const u=new URL(value.startsWith("http")?value:"https://"+value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch(e){return "";}}
+function makePhoneLink(value){if(!value)return "";const p=String(value).trim().replace(/[^\d+]/g,"");return /\d/.test(p)?"tel:"+p:"";}
+function makeMapsLink(name,address,postcode){const q=[name,address,postcode].filter(Boolean).join(", ");return q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):"";}
+function googleMapsSearch(type,term){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(type+" near "+term+", UK");}
 
 async function loadFuneralDirectors(){
- const output=document.getElementById("search-results");
- output.innerHTML="<p>Connecting to funeral director listings...</p>";
- try{
-  const response=await fetch(FUNERAL_API);
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  funeralDirectors=extractRecords(await response.json());
-  if(!funeralDirectors.length)throw new Error("No records");
-  output.innerHTML="<p class='notice'>Funeral director data loaded. Enter a town or postcode to search.</p>";
- }catch(e){
-  output.innerHTML="<p class='notice'>Funeral director listings could not be loaded just now. Please refresh and try again.</p>";
- }
+ const output=document.getElementById("search-results");output.innerHTML="<p>Connecting to funeral director listings...</p>";
+ try{const response=await fetch(FUNERAL_API);if(!response.ok)throw new Error("HTTP "+response.status);funeralDirectors=extractRecords(await response.json());if(!funeralDirectors.length)throw new Error("No records");output.innerHTML="<p class='notice'>Funeral director data loaded. Enter a town or postcode to search.</p>";}
+ catch(e){output.innerHTML="<p class='notice'>Funeral director listings could not be loaded just now. You can still search Google Maps below after entering a location.</p>";}
 }
 function searchDirectors(){
- const term=document.getElementById("location-search").value.trim().toLowerCase();
- const out=document.getElementById("search-results");
+ const term=document.getElementById("location-search").value.trim(),out=document.getElementById("search-results");
  if(!term){out.innerHTML="<p>Please enter a town, city or postcode.</p>";return;}
- const matches=funeralDirectors.filter(x=>[
-  getValue(x,["name","business_name","company_name","funeral_director"]),
-  getValue(x,["town","city","locality"]),
-  getValue(x,["postcode","post_code"]),
-  getValue(x,["address","address1","address_line_1"])
- ].join(" ").toLowerCase().includes(term)).slice(0,30);
- if(!matches.length){out.innerHTML="<p>No funeral directors found. Try another town or postcode.</p>";return;}
+ const matches=funeralDirectors.filter(x=>[getValue(x,["name","business_name","company_name","funeral_director"]),getValue(x,["town","city","locality"]),getValue(x,["postcode","post_code"]),getValue(x,["address","address1","address_line_1"])].join(" ").toLowerCase().includes(term.toLowerCase())).slice(0,30);
+ if(!matches.length){const url=googleMapsSearch("Funeral directors",term);out.innerHTML=`<div class="result-card"><h3>No matching funeral directors in our directory</h3><p>Search Google Maps for funeral directors near ${escapeHTML(term)}.</p><a class="action-link" href="${url}" target="_blank" rel="noopener">Search Google Maps</a></div>`;return;}
  out.innerHTML="<h3>Funeral directors found</h3>"+matches.map(x=>{
-  const name=getValue(x,["name","business_name","company_name","funeral_director"]);
-  const address=getValue(x,["address","address1","address_line_1"]);
-  const town=getValue(x,["town","city","locality"]);
-  const postcode=getValue(x,["postcode","post_code"]);
-  const phone=getValue(x,["phone","telephone","phone_number"]);
-  const website=makeWebsiteLink(String(getValue(x,["website","url","web_address"])));
-  const email=getValue(x,["email","email_address","contact_email"]);
-  const maps=makeMapsLink(name,[address,town].join(" "),postcode);
-  const emailLink=email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))?"mailto:"+email:"";
+  const name=getValue(x,["name","business_name","company_name","funeral_director"]),address=getValue(x,["address","address1","address_line_1"]),town=getValue(x,["town","city","locality"]),postcode=getValue(x,["postcode","post_code"]),phone=getValue(x,["phone","telephone","phone_number"]),website=makeWebsiteLink(String(getValue(x,["website","url","web_address"]))),email=getValue(x,["email","email_address"]),maps=makeMapsLink(name,[address,town].join(" "),postcode),emailLink=email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))?"mailto:"+email:"";
   return `<div class="result-card"><h3>${escapeHTML(name||"Funeral Director")}</h3><p>${escapeHTML(address)} ${escapeHTML(town)} ${escapeHTML(postcode)}</p>${phone?`<p>Telephone: ${escapeHTML(phone)}</p>`:""}<div class="contact-actions">${phone?`<a class="action-link" href="${escapeHTML(makePhoneLink(phone))}">Call now</a>`:""}${website?`<a class="action-link" href="${escapeHTML(website)}" target="_blank" rel="noopener">Visit website</a>`:""}${maps?`<a class="action-link" href="${escapeHTML(maps)}" target="_blank" rel="noopener">Get directions</a>`:""}${emailLink?`<a class="action-link" href="${escapeHTML(emailLink)}">Email</a>`:""}</div></div>`;
  }).join("");
 }
@@ -343,175 +126,72 @@ document.getElementById("search-button").addEventListener("click",searchDirector
 document.getElementById("location-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchDirectors();});
 
 function renderBusinessCards(matches,type){
- if(!matches.length)return "<p>No approved "+type+" listings have been added yet. Please check back as the directory grows.</p>";
- return matches.map(x=>{
-  const maps=makeMapsLink(x.business_name,x.address,x.postcode);
-  return `<div class="result-card">
-   <h3>${escapeHTML(x.business_name||"Business")}</h3>
-   <p>${escapeHTML(x.description||"")}</p>
-   <p>${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>
-   ${x.phone?`<p>Telephone: ${escapeHTML(x.phone)}</p>`:""}
-   <div class="contact-actions">
-   ${x.phone?`<a class="action-link" href="${escapeHTML(makePhoneLink(x.phone))}">Call now</a>`:""}
-   ${x.website?`<a class="action-link" href="${escapeHTML(makeWebsiteLink(x.website))}" target="_blank" rel="noopener">Visit website</a>`:""}
-   ${maps?`<a class="action-link" href="${escapeHTML(maps)}" target="_blank" rel="noopener">Get directions</a>`:""}
-   </div>
-  </div>`;
- }).join("");
+ if(!matches.length)return `<p>No approved ${escapeHTML(type)} listings have been added yet. Please check back as the directory grows.</p>`;
+ return matches.map(x=>{const maps=makeMapsLink(x.business_name,x.address,x.postcode);return `<div class="result-card"><h3>${escapeHTML(x.business_name||"Business")}</h3><p>${escapeHTML(x.description||"")}</p><p>${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>${x.phone?`<p>Telephone: ${escapeHTML(x.phone)}</p>`:""}<div class="contact-actions">${x.phone?`<a class="action-link" href="${escapeHTML(makePhoneLink(x.phone))}">Call now</a>`:""}${x.website?`<a class="action-link" href="${escapeHTML(makeWebsiteLink(x.website))}" target="_blank" rel="noopener">Visit website</a>`:""}${maps?`<a class="action-link" href="${escapeHTML(maps)}" target="_blank" rel="noopener">Get directions</a>`:""}</div></div>`;}).join("");
 }
-
 async function loadApprovedBusinesses(type,outputId,windowName){
- const out=document.getElementById(outputId);
- out.innerHTML="<p>Loading approved listings...</p>";
+ const out=document.getElementById(outputId);out.innerHTML="<p>Loading approved listings...</p>";
  const {data,error}=await sb.from("businesses").select("*").eq("status","approved");
- if(error){
-  out.innerHTML="<p>Approved listings are temporarily unavailable. Please try again later.</p>";
-  return;
- }
+ if(error){out.innerHTML="<p>Approved listings are temporarily unavailable. Please try again later.</p>";return;}
  const matches=(data||[]).filter(x=>String(x.business_type||"").toLowerCase().includes(type.toLowerCase()));
- window[windowName]=matches;
- out.innerHTML=matches.length?renderBusinessCards(matches,type):"<p>No approved "+type+" listings have been added yet. Please check back as the directory grows.</p>";
+ window[windowName]=matches;out.innerHTML=matches.length?renderBusinessCards(matches,type):`<p>No approved ${escapeHTML(type)} listings have been added yet. Enter a location to search Google Maps.</p>`;
 }
-
 function searchApprovedBusinesses(inputId,outputId,windowName,type){
- const term=document.getElementById(inputId).value.trim().toLowerCase();
- const out=document.getElementById(outputId);
+ const term=document.getElementById(inputId).value.trim(),out=document.getElementById(outputId);
  if(!term){out.innerHTML="<p>Please enter a town, city or postcode.</p>";return;}
- const matches=(window[windowName]||[]).filter(x=>[
-  x.business_name,x.address,x.postcode,x.description
- ].join(" ").toLowerCase().includes(term));
- out.innerHTML=matches.length?renderBusinessCards(matches,type):"<p>No approved "+type+" found for that location yet.</p>";
+ const matches=(window[windowName]||[]).filter(x=>[x.business_name,x.address,x.postcode,x.description].join(" ").toLowerCase().includes(term.toLowerCase()));
+ if(matches.length){out.innerHTML=renderBusinessCards(matches,type);return;}
+ const url=googleMapsSearch(type,term);
+ out.innerHTML=`<div class="result-card"><h3>No approved ${escapeHTML(type)} found for that location yet</h3><p>You can still search Google Maps for ${escapeHTML(type)} near ${escapeHTML(term)}.</p><a class="action-link" href="${url}" target="_blank" rel="noopener">Search nearby on Google Maps</a></div>`;
 }
+function loadApprovedFlorists(){return loadApprovedBusinesses("florist","florist-results","approvedFlorists");}
+function loadApprovedCelebrants(){return loadApprovedBusinesses("celebrant","celebrant-results","approvedCelebrants");}
+function loadApprovedTransport(){return loadApprovedBusinesses("transport","transport-results","approvedTransport");}
 
-function loadApprovedFlorists(){
- return loadApprovedBusinesses("florist","florist-results","approvedFlorists");
-}
-function loadApprovedCelebrants(){
- return loadApprovedBusinesses("celebrant","celebrant-results","approvedCelebrants");
-}
-function loadApprovedTransport(){
- return loadApprovedBusinesses("transport","transport-results","approvedTransport");
-}
-
-document.getElementById("florist-search-button").addEventListener("click",()=>searchApprovedBusinesses("florist-search","florist-results","approvedFlorists","florist"));
-document.getElementById("florist-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("florist-search","florist-results","approvedFlorists","florist");});
-
-document.getElementById("celebrant-search-button").addEventListener("click",()=>searchApprovedBusinesses("celebrant-search","celebrant-results","approvedCelebrants","celebrant"));
-document.getElementById("celebrant-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("celebrant-search","celebrant-results","approvedCelebrants","celebrant");});
-
-document.getElementById("transport-search-button").addEventListener("click",()=>searchApprovedBusinesses("transport-search","transport-results","approvedTransport","transport"));
-document.getElementById("transport-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("transport-search","transport-results","approvedTransport","transport");});
+document.getElementById("florist-search-button").addEventListener("click",()=>searchApprovedBusinesses("florist-search","florist-results","approvedFlorists","funeral florists"));
+document.getElementById("florist-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("florist-search","florist-results","approvedFlorists","funeral florists");});
+document.getElementById("celebrant-search-button").addEventListener("click",()=>searchApprovedBusinesses("celebrant-search","celebrant-results","approvedCelebrants","funeral celebrants"));
+document.getElementById("celebrant-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("celebrant-search","celebrant-results","approvedCelebrants","funeral celebrants");});
+document.getElementById("transport-search-button").addEventListener("click",()=>searchApprovedBusinesses("transport-search","transport-results","approvedTransport","funeral transport"));
+document.getElementById("transport-search").addEventListener("keydown",e=>{if(e.key==="Enter")searchApprovedBusinesses("transport-search","transport-results","approvedTransport","funeral transport");});
 
 document.getElementById("business-form").addEventListener("submit",async e=>{
- e.preventDefault();
- const msg=document.getElementById("application-message");
- msg.textContent="Sending your application...";
- const record={
-  business_name:document.getElementById("business-name").value.trim(),
-  business_type:document.getElementById("business-type").value,
-  contact_name:document.getElementById("contact-name").value.trim(),
-  email:document.getElementById("business-email").value.trim(),
-  phone:document.getElementById("business-phone").value.trim(),
-  website:document.getElementById("business-website").value.trim(),
-  address:document.getElementById("business-address").value.trim(),
-  postcode:document.getElementById("business-postcode").value.trim(),
-  description:document.getElementById("business-description").value.trim(),
-  status:"pending"
- };
+ e.preventDefault();const msg=document.getElementById("application-message");msg.textContent="Sending your application...";
+ const record={business_name:document.getElementById("business-name").value.trim(),business_type:document.getElementById("business-type").value,contact_name:document.getElementById("contact-name").value.trim(),email:document.getElementById("business-email").value.trim(),phone:document.getElementById("business-phone").value.trim(),website:document.getElementById("business-website").value.trim(),address:document.getElementById("business-address").value.trim(),postcode:document.getElementById("business-postcode").value.trim(),description:document.getElementById("business-description").value.trim(),status:"pending"};
  const {error}=await sb.from("businesses").insert(record);
- if(error){
-  msg.innerHTML="<p class='notice'>We could not submit the application. Please try again later. ("+escapeHTML(error.message)+")</p>";
-  return;
- }
- msg.innerHTML="<p class='notice'>Thank you. Your application has been received and is awaiting Best Goodbyes approval.</p>";
- e.target.reset();
+ if(error){msg.innerHTML="<p class='notice'>We could not submit the application. Please try again later. ("+escapeHTML(error.message)+")</p>";return;}
+ msg.innerHTML="<p class='notice'>Thank you. Your application has been received and is awaiting Best Goodbyes approval.</p>";e.target.reset();
 });
 
 async function checkAdminSession(){
  const {data:{session}}=await sb.auth.getSession();
- if(!session){
-  document.getElementById("admin-signed-out").classList.remove("hidden");
-  document.getElementById("admin-signed-in").classList.add("hidden");
-  return;
- }
+ if(!session){document.getElementById("admin-signed-out").classList.remove("hidden");document.getElementById("admin-signed-in").classList.add("hidden");return;}
  const {data:isAdmin,error}=await sb.rpc("check_my_admin");
- if(error||isAdmin!==true){
-  document.getElementById("admin-message").innerHTML="<p class='notice'>This account is signed in but is not recognised as a Best Goodbyes administrator. Please check the administrator setup.</p>";
-  await sb.auth.signOut();
-  return;
- }
- document.getElementById("admin-signed-out").classList.add("hidden");
- document.getElementById("admin-signed-in").classList.remove("hidden");
- document.getElementById("admin-status").textContent="Administrator signed in.";
- await loadPendingApplications();
+ if(error||isAdmin!==true){document.getElementById("admin-message").innerHTML="<p class='notice'>This account is signed in but is not recognised as a Best Goodbyes administrator. Please check the administrator setup.</p>";await sb.auth.signOut();return;}
+ document.getElementById("admin-signed-out").classList.add("hidden");document.getElementById("admin-signed-in").classList.remove("hidden");document.getElementById("admin-status").textContent="Administrator signed in.";await loadPendingApplications();
 }
 document.getElementById("admin-login").addEventListener("click",async()=>{
- const email=document.getElementById("admin-email").value.trim();
- const password=document.getElementById("admin-password").value;
- const msg=document.getElementById("admin-message");
- msg.textContent="Signing in...";
- const {error}=await sb.auth.signInWithPassword({email,password});
- if(error){
-  msg.innerHTML="<p class='notice'>Sign-in failed. Please check your email and password.</p>";
-  return;
- }
- msg.textContent="";
- await checkAdminSession();
+ const email=document.getElementById("admin-email").value.trim(),password=document.getElementById("admin-password").value,msg=document.getElementById("admin-message");msg.textContent="Signing in...";
+ const {error}=await sb.auth.signInWithPassword({email,password});if(error){msg.innerHTML="<p class='notice'>Sign-in failed. Please check your email and password.</p>";return;}msg.textContent="";await checkAdminSession();
 });
-
 async function loadPendingApplications(){
- const out=document.getElementById("pending-applications");
- out.innerHTML="<p>Loading applications...</p>";
+ const out=document.getElementById("pending-applications");out.innerHTML="<p>Loading applications...</p>";
  const {data,error}=await sb.from("businesses").select("*").eq("status","pending").order("created_at",{ascending:true});
- if(error){
-  out.innerHTML="<p class='notice'>Could not load applications: "+escapeHTML(error.message)+"</p>";
-  return;
- }
- if(!data||!data.length){
-  out.innerHTML="<p>No pending applications at present.</p>";
-  return;
- }
- out.innerHTML=data.map(x=>`<div class="result-card">
- <h3>${escapeHTML(x.business_name)}</h3>
- <p><strong>Type:</strong> ${escapeHTML(x.business_type||"")}</p>
- <p><strong>Contact:</strong> ${escapeHTML(x.contact_name||"")}</p>
- <p><strong>Email:</strong> ${escapeHTML(x.email||"")}</p>
- <p><strong>Phone:</strong> ${escapeHTML(x.phone||"")}</p>
- <p><strong>Address:</strong> ${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p>
- <p>${escapeHTML(x.description||"")}</p>
- <button class="gold-button" data-approve="${escapeHTML(x.id)}">Approve</button>
- <button class="primary" data-reject="${escapeHTML(x.id)}">Reject</button>
- </div>`).join("");
+ if(error){out.innerHTML="<p class='notice'>Could not load applications: "+escapeHTML(error.message)+"</p>";return;}
+ if(!data||!data.length){out.innerHTML="<p>No pending applications at present.</p>";return;}
+ out.innerHTML=data.map(x=>`<div class="result-card"><h3>${escapeHTML(x.business_name)}</h3><p><strong>Type:</strong> ${escapeHTML(x.business_type||"")}</p><p><strong>Contact:</strong> ${escapeHTML(x.contact_name||"")}</p><p><strong>Email:</strong> ${escapeHTML(x.email||"")}</p><p><strong>Phone:</strong> ${escapeHTML(x.phone||"")}</p><p><strong>Address:</strong> ${escapeHTML(x.address||"")} ${escapeHTML(x.postcode||"")}</p><p>${escapeHTML(x.description||"")}</p><button class="gold-button" data-approve="${escapeHTML(x.id)}">Approve</button> <button class="primary" data-reject="${escapeHTML(x.id)}">Reject</button></div>`).join("");
  out.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>updateApplication(b.dataset.approve,"approved")));
  out.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>updateApplication(b.dataset.reject,"rejected")));
 }
-
 async function updateApplication(id,status){
  const {error}=await sb.from("businesses").update({status}).eq("id",id);
- if(error){
-  document.getElementById("admin-message").textContent="Update failed: "+error.message;
-  return;
- }
- document.getElementById("admin-message").textContent="Application "+status+".";
- await loadPendingApplications();
- await loadApprovedFlorists();
- await loadApprovedCelebrants();
- await loadApprovedTransport();
+ if(error){document.getElementById("admin-message").textContent="Update failed: "+error.message;return;}
+ document.getElementById("admin-message").textContent="Application "+status+".";await loadPendingApplications();await loadApprovedFlorists();await loadApprovedCelebrants();await loadApprovedTransport();
 }
-
 document.getElementById("refresh-applications").addEventListener("click",loadPendingApplications);
-document.getElementById("admin-logout").addEventListener("click",async()=>{
- await sb.auth.signOut();
- document.getElementById("admin-message").textContent="You have signed out.";
- checkAdminSession();
-});
+document.getElementById("admin-logout").addEventListener("click",async()=>{await sb.auth.signOut();document.getElementById("admin-message").textContent="You have signed out.";checkAdminSession();});
 sb.auth.onAuthStateChange(()=>{setTimeout(checkAdminSession,0);});
-
-loadFuneralDirectors();
-loadApprovedFlorists();
-loadApprovedCelebrants();
-loadApprovedTransport();
-checkAdminSession();
+loadFuneralDirectors();loadApprovedFlorists();loadApprovedCelebrants();loadApprovedTransport();checkAdminSession();
 </script>
 </body>
 </html>
