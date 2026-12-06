@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#343638">
-<title>Best Goodbyes — We organise. We connect. We guide.</title>
+<title>Best Goodbyes — Offline Beta Test</title>
 <style>
 :root{
  --ink:#343638;--muted:#686b69;--gold:#b99a61;--gold-dark:#8c7040;
@@ -22,7 +22,7 @@ a{color:var(--gold-dark)}
 .topbar strong{letter-spacing:.08em}
 .topbar span{color:#e8dfce}
 header{position:relative;overflow:hidden;background:#444943;color:white;min-height:365px}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,39,36,.84),rgba(35,39,36,.38)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85') center 48%/cover}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,39,36,.78),rgba(35,39,36,.32)),radial-gradient(ellipse at 76% 35%,rgba(222,211,174,.55),transparent 22%),radial-gradient(ellipse at 82% 90%,rgba(111,132,105,.78),transparent 34%),linear-gradient(135deg,#697568 0%,#b5b39b 42%,#48564a 100%)}
 .hero-inner{position:relative;max-width:1180px;margin:auto;padding:68px 24px 72px}
 .brand{font: bold 14px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ead8b3}
 h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;font-weight:normal;max-width:700px;margin:20px 0}
@@ -83,7 +83,7 @@ footer p{color:#d1d0c9;max-width:650px}
 </style>
 </head>
 <body>
-<div class="topbar"><strong>BEST GOODBYES</strong><span>A calm place to find guidance, support and services</span></div>
+<div class="topbar"><strong>BEST GOODBYES</strong><span>OFFLINE TEST VERSION · Nothing is published or sent</span></div>
 <header id="home">
  <div class="hero-bg"></div>
  <div class="hero-inner">
@@ -102,6 +102,7 @@ footer p{color:#d1d0c9;max-width:650px}
  <button onclick="go('planning',this)">Planning ahead</button>
  <button onclick="go('services',this)">Find a service</button>
  <button onclick="go('vehicles',this)">Funeral vehicles</button>
+ <button onclick="go('wear',this)">What should I wear?</button>
  <button onclick="go('remember',this)">Remember someone</button>
  <button onclick="go('community',this)">Community support</button>
  <button onclick="go('admin',this)">Demo admin</button>
@@ -180,7 +181,7 @@ footer p{color:#d1d0c9;max-width:650px}
  <div class="section-head"><div class="eyebrow">Find the right people</div><h2>Find a Service</h2><p class="lead">Search the sample directory by service and area. These are demonstration listings, not verified live providers.</p></div>
  <div class="card">
   <div class="row">
-   <div class="field" style="flex:2;min-width:190px"><label for="serviceType">What are you looking for?</label><select id="serviceType"><option value="all">All services</option><option>Funeral directors</option><option>Celebrants & religious services</option><option>Florists</option><option>Memorial masons</option><option>Bereavement support</option><option>Funeral catering</option></select></div>
+   <div class="field" style="flex:2;min-width:190px"><label for="serviceType">What are you looking for?</label><select id="serviceType"><option value="all">All services</option><option>Funeral directors</option><option>Celebrants & religious services</option><option>Florists</option><option>Memorial masons</option><option>Bereavement support</option><option>Funeral catering</option><option>Funeral stationery</option><option>Funeral vehicles</option></select></div>
    <div class="field" style="flex:2;min-width:190px"><label for="serviceLocation">Town or postcode</label><input id="serviceLocation" placeholder="e.g. Reading"></div>
    <div class="field" style="align-self:end"><button class="btn" type="button" onclick="searchServices()">Search directory</button></div>
   </div>
@@ -189,6 +190,9 @@ footer p{color:#d1d0c9;max-width:650px}
  </div>
  <div class="grid" style="margin-top:18px">
   <article class="card"><div class="symbol">✿</div><h3>Celebrants & Religious Services</h3><p>Independent funeral celebrants, humanist, civil and interfaith celebrants, vicars, church ministers, priests, rabbis, imams and other faith leaders.</p><span class="pill">Book independently</span><span class="pill">Religious or non-religious</span></article>
+  <article class="card"><div class="symbol">▤</div><h3>Funeral stationery</h3><p>Order-of-service printing, memorial cards, thank-you cards and keepsakes.</p></article>
+  <article class="card"><div class="symbol">♧</div><h3>Funeral catering</h3><p>Independent caterers and venues for a gathering after the service.</p></article>
+  <article class="card"><div class="symbol">✧</div><h3>Funeral vehicles</h3><p>Traditional, horse-drawn, motorcycle, vintage and personal tribute vehicles.</p></article>
   <article class="card"><div class="symbol">⚘</div><h3>Florists</h3><p>Funeral flowers, wreaths, personal tributes and simple arrangements.</p></article>
   <article class="card"><div class="symbol">▤</div><h3>Memorial Masons</h3><p>Headstones, inscriptions, restoration and memorial plaques.</p></article>
  </div>
@@ -211,8 +215,9 @@ footer p{color:#d1d0c9;max-width:650px}
   <div class="row">
    <div class="field" style="flex:1;min-width:170px"><label for="vehicleType">Vehicle type</label><select id="vehicleType"><option>Any funeral vehicle</option><option>Traditional hearse</option><option>Horse-drawn hearse</option><option>Motorcycle hearse</option><option>Vintage or classic hearse</option><option>White or silver hearse</option><option>Funeral limousine</option><option>Personal tribute vehicle</option></select></div>
    <div class="field" style="flex:1;min-width:170px"><label for="vehicleArea">Town or postcode</label><input id="vehicleArea" placeholder="e.g. Reading"></div>
-   <div class="field" style="align-self:end"><button class="btn" onclick="toast('Sample vehicle search complete. Live providers will be added in a future version.')" type="button">Search vehicles</button></div>
+   <div class="field" style="align-self:end"><button class="btn" onclick="searchVehicles()" type="button">Search vehicles</button></div>
   </div>
+  <div id="vehicleResults" class="results" aria-live="polite"></div>
  </div>
 </section>
 
@@ -290,11 +295,11 @@ footer p{color:#d1d0c9;max-width:650px}
 
 <section id="about">
  <div class="section-head"><div class="eyebrow">Our promise</div><h2>We organise. We connect. We guide.</h2><p class="lead">Best Goodbyes is designed to help people find their next step without adding pressure or unnecessary complexity.</p></div>
- <div class="feature"><h3>Privacy by design</h3><p>This is a standalone demonstration. It does not create an account, send a form to a server or upload your plans, photos or documents. Downloads are saved by your browser to your device. If you choose to use an external service, that provider's privacy and sharing settings apply.</p></div>
+ <div class="feature"><h3>Privacy by design</h3><p>This is an offline-friendly standalone demonstration. It does not create an account, send a form to a server or upload your plans, photos or documents. The decorative hero artwork is built into the page; external guidance links need an internet connection. Downloads are saved by your browser to your device. If you choose to use an external service, that provider's privacy and sharing settings apply.</p></div>
  <p class="smallprint">Demo notice: Sample providers, people, charities and interactions are fictional and are included only to demonstrate the proposed website. This is not an emergency service or legal advice. Always use current official guidance for your circumstances.</p>
 </section>
 </main>
-<footer><div class="footer-inner"><div><strong style="letter-spacing:.14em">BEST GOODBYES</strong><p>We organise. We connect. We guide.</p></div><div><p>Thoughtful guidance for life's difficult moments.</p><p class="smallprint">Private beta concept · Standalone HTML demonstration</p></div></div></footer>
+<footer><div class="footer-inner"><div><strong style="letter-spacing:.14em">BEST GOODBYES</strong><p>We organise. We connect. We guide.</p></div><div><p>Thoughtful guidance for life's difficult moments.</p><p class="smallprint">Offline beta test · Standalone HTML · Fictional sample data</p></div></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const sampleServices=[
@@ -304,7 +309,18 @@ const sampleServices=[
  {name:"Meadow & Bloom Floristry",type:"Florists",area:"Reading",detail:"Funeral flowers and personal tributes · Sample listing",tags:"Wreaths · Flowers"},
  {name:"Everlasting Memorials",type:"Memorial masons",area:"Reading",detail:"Memorial stones and inscriptions · Sample listing",tags:"Headstones · Inscriptions"},
  {name:"The Listening Place",type:"Bereavement support",area:"Reading",detail:"Community listening and signposting · Sample listing",tags:"Support · Listening"},
- {name:"Gather & Share Catering",type:"Funeral catering",area:"Reading",detail:"Simple reception catering · Sample listing",tags:"Catering · Reception"}
+ {name:"Gather & Share Catering",type:"Funeral catering",area:"Reading",detail:"Simple reception catering · Sample listing",tags:"Catering · Reception"},
+ {name:"Remembered Words Print Studio",type:"Funeral stationery",area:"Reading",detail:"Order-of-service sheets and memorial cards · Sample listing",tags:"Printing · Memorial cards"},
+ {name:"Meadow Lane Funeral Vehicles",type:"Funeral vehicles",area:"Reading",detail:"Traditional and alternative-colour hearses · Sample listing",tags:"Traditional hearse · White hearse"},
+ {name:"Oakfield Horse-Drawn Carriages",type:"Funeral vehicles",area:"Reading",detail:"Horse-drawn funeral carriage · Sample listing",tags:"Horse-drawn hearse"},
+ {name:"Classic Farewell Transport",type:"Funeral vehicles",area:"Reading",detail:"Vintage hearse and funeral limousines · Sample listing",tags:"Vintage hearse · Limousine"}
+];
+const sampleVehicles=[
+ {name:"Meadow Lane Funeral Vehicles",type:"Traditional hearse",area:"Reading",detail:"Traditional hearse and white alternative-colour hearse · Sample listing"},
+ {name:"Oakfield Horse-Drawn Carriages",type:"Horse-drawn hearse",area:"Reading",detail:"Horse-drawn funeral carriage · Sample listing"},
+ {name:"Classic Farewell Transport",type:"Vintage or classic hearse",area:"Reading",detail:"Vintage hearse and funeral limousines · Sample listing"},
+ {name:"Two Wheels Tribute Services",type:"Motorcycle hearse",area:"Reading",detail:"Motorcycle hearse with sidecar · Sample listing"},
+ {name:"Personal Journey Vehicles",type:"Personal tribute vehicle",area:"Reading",detail:"Specialist personal tribute vehicles, subject to availability · Sample listing"}
 ];
 function go(id,btn){
  const el=document.getElementById(id); if(el){el.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -312,14 +328,22 @@ function go(id,btn){
  if(btn)btn.classList.add('active');
 }
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
+function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function searchServices(){
  const type=document.getElementById('serviceType').value.toLowerCase();
  const area=document.getElementById('serviceLocation').value.trim().toLowerCase();
- const matches=sampleServices.filter(s=>(type==='all'||s.type.toLowerCase()===type)&&(!area||s.area.toLowerCase().includes(area)||area.includes('reading')));
+ const matches=sampleServices.filter(s=>(type==='all'||s.type.toLowerCase()===type)&&(!area||s.area.toLowerCase().includes(area)||area.includes(s.area.toLowerCase())));
  const out=document.getElementById('serviceResults');
- out.innerHTML=matches.length?matches.map(s=>`<div class="result"><div class="row" style="justify-content:space-between"><strong>${s.name}</strong><span class="pill">Sample listing</span></div><small>${s.type} · ${s.area}</small><p>${s.detail}</p><small>${s.tags}</small></div>`).join(''):'<div class="result">No sample listings match that search. Try Reading or choose another service type.</div>';
+ out.innerHTML=matches.length?matches.map(s=>`<div class="result"><div class="row" style="justify-content:space-between"><strong>${escapeText(s.name)}</strong><span class="pill">Fictional sample</span></div><small>${escapeText(s.type)} · ${escapeText(s.area)}</small><p>${escapeText(s.detail)}</p><small>${escapeText(s.tags)}</small></div>`).join(''):'<div class="result">No sample listings match that search. Try Reading, or choose another service type. These are fictional demo records only.</div>';
 }
-searchServices();
+function searchVehicles(){
+ const type=document.getElementById('vehicleType').value;
+ const area=document.getElementById('vehicleArea').value.trim().toLowerCase();
+ const matches=sampleVehicles.filter(v=>(type==='Any funeral vehicle'||v.type===type||((type==='White or silver hearse')&&v.name==='Meadow Lane Funeral Vehicles')||((type==='Funeral limousine')&&v.name==='Classic Farewell Transport'))&&(!area||v.area.toLowerCase().includes(area)||area.includes(v.area.toLowerCase())));
+ const out=document.getElementById('vehicleResults');
+ out.innerHTML=matches.length?matches.map(v=>`<div class="result"><div class="row" style="justify-content:space-between"><strong>${escapeText(v.name)}</strong><span class="pill">Fictional sample</span></div><small>${escapeText(v.type)} · ${escapeText(v.area)}</small><p>${escapeText(v.detail)}</p></div>`).join(''):'<div class="result">No sample funeral vehicles match. Try Reading or choose another vehicle type. Only specialist funeral vehicles are included here.</div>';
+}
+ searchServices();
 document.getElementById('planForm').addEventListener('submit',function(e){
  e.preventDefault();
  const fields=[['Name',v('planName')],['Funeral preference',v('funeralChoice')],['Service preferences',v('serviceChoice')],['Messages for family or friends',v('messages')],['Important documents inventory',v('documents')],['Looking after people, dependants or pets',v('dependants')],['Important contacts / final arrangements',v('contacts')],['Who should see this',v('who')],['When should they see it',v('when')]];
@@ -329,7 +353,7 @@ document.getElementById('planForm').addEventListener('submit',function(e){
 });
 function v(id){return document.getElementById(id).value.trim()}
 function downloadText(filename,content,type='text/plain'){
- const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadTribute(){
  const text='BEST GOODBYES — TRIBUTE OUTLINE\n\nName: '+v('memName')+'\nDates: '+v('memDates')+'\n\nLife story:\n'+v('memStory')+'\n\nTribute:\n'+v('memMessage')+'\n\nThis outline was created locally using the Best Goodbyes demo.';
@@ -337,9 +361,13 @@ function downloadTribute(){
 }
 function downloadCalendar(){
  const title=v('dateTitle'),date=v('dateValue');if(!title||!date){toast('Please add a reminder title and date first.');return}
- const compact=date.replaceAll('-','');const next=new Date(date+'T09:00:00');const end=new Date(next.getTime()+60*60*1000);
- const fmt=d=>d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+'00Z';
- const ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Best Goodbyes//Reminder//EN\nBEGIN:VEVENT\nUID:'+Date.now()+'@bestgoodbyes.demo\nDTSTAMP:'+fmt(new Date())+'\nDTSTART:'+fmt(next)+'\nDTEND:'+fmt(end)+'\nSUMMARY:'+title.replace(/[,;\\]/g,' ')+'\nEND:VEVENT\nEND:VCALENDAR';
+ // Use a floating local time so the reminder opens at 9am in the calendar's own local time zone.
+ const next=new Date(date+'T09:00:00');const end=new Date(next.getTime()+60*60*1000);
+ const fmtLocal=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+ const fmtUTC=d=>d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+String(d.getUTCSeconds()).padStart(2,'0')+'Z';
+ const icsEscape=t=>String(t).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Best Goodbyes//Reminder//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+Date.now()+'@bestgoodbyes.demo','DTSTAMP:'+fmtUTC(new Date()),'DTSTART:'+fmtLocal(next),'DTEND:'+fmtLocal(end),'SUMMARY:'+icsEscape(title),'END:VEVENT','END:VCALENDAR'];
+ const ics=lines.join('\r\n')+'\r\n';
  downloadText('best-goodbyes-reminder.ics',ics,'text/calendar');toast('Calendar reminder downloaded. Open it to add it to your calendar.');
 }
 function moderate(btn,status){
