@@ -1,100 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Best Goodbyes | Private Beta Demo</title>
+<meta name="theme-color" content="#343638">
+<title>Best Goodbyes — We organise. We connect. We guide.</title>
 <style>
-:root{--ink:#24343b;--muted:#687980;--teal:#236c70;--teal2:#e8f2f1;--cream:#fbf8f2;--gold:#bd9856;--line:#e3e8e5;--white:#fff;--red:#a64b4b;--shadow:0 8px 28px #20363b12}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}.brand{font-family:Georgia,serif;font-size:25px;color:var(--teal);font-weight:bold}.brand small{display:block;font:11px system-ui;color:var(--muted);letter-spacing:2px;text-transform:uppercase}.demo{font-size:12px;background:#f5eddc;color:#705b32;padding:6px 10px;border-radius:20px}
-.shell{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 65px)}aside{background:#f1f5f2;border-right:1px solid var(--line);padding:18px 12px}nav button{width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:9px;color:#40545a;margin:2px 0}nav button:hover,nav button.active{background:var(--teal2);color:var(--teal);font-weight:650}.navlabel{font-size:10px;letter-spacing:1.5px;color:#829095;margin:17px 12px 5px;text-transform:uppercase}main{padding:28px;max-width:1400px;width:100%;margin:auto}.welcome{background:linear-gradient(120deg,#e6f0ed,#f7f1e6);border:1px solid #dce8e2;border-radius:18px;padding:28px;margin-bottom:22px}.welcome h1{font:36px Georgia,serif;margin:0 0 8px;color:#28575a}.welcome p{max-width:760px;color:#53676b;margin:0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:15px}.card h3{margin:0 0 7px;font:21px Georgia,serif;color:#315e60}.card p{margin:5px 0;color:var(--muted)}.stat{font-size:29px;font-weight:700;color:var(--teal)}h1.page{font:32px Georgia,serif;margin:0 0 5px;color:#315e60}h2{font:25px Georgia,serif;color:#315e60;margin:24px 0 12px}.muted{color:var(--muted)}.btn{background:var(--teal);color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:600}.btn:hover{filter:brightness(.93)}.btn.secondary{background:#edf3f0;color:#315e60;border:1px solid #d6e3de}.btn.warn{background:#a64b4b}.btn.gold{background:#8a7040}.btn.small{padding:6px 10px;font-size:13px}.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:#eaf3ee;color:#3e6d55;font-size:12px}.tag.pending{background:#f8f0dc;color:#80652c}.tag.private{background:#edf0f3;color:#596773}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0;min-width:0;flex:1}label{font-weight:600;font-size:13px;color:#42565b}input,select,textarea{border:1px solid #ccd8d4;border-radius:8px;padding:10px;background:#fff;color:var(--ink);width:100%}textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.notice{background:#f7f2e7;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px;color:#665737;margin:12px 0}.success{background:#eaf4ee;border-left:4px solid #57916c;padding:12px;border-radius:7px;margin:12px 0}.item{border-top:1px solid var(--line);padding:13px 0}.item:first-child{border-top:0}.item strong{color:#315e60}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.hidden{display:none!important}.footer{font-size:12px;color:#819095;margin:28px 0 5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{color:#5d7075;background:#f7faf8}.tree{display:flex;gap:12px;flex-wrap:wrap}.person{border:1px solid #cbdcd5;background:#f6faf7;border-radius:10px;padding:12px;min-width:145px;text-align:center}.person b{display:block;color:#315e60}.heroicon{font-size:25px}.mobilehead{display:none}
-@media(max-width:760px){.shell{display:block}aside{padding:8px;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:62px;z-index:4;overflow:auto}nav{display:flex;gap:4px;min-width:max-content}nav button{width:auto;white-space:nowrap;padding:8px 10px}.navlabel{display:none}main{padding:17px}.welcome{padding:21px}.welcome h1{font-size:29px}.top{padding:10px 14px}.brand{font-size:21px}}
+:root{
+ --ink:#343638;--muted:#686b69;--gold:#b99a61;--gold-dark:#8c7040;
+ --sage:#879486;--sage-pale:#e9eee8;--cream:#f7f5ef;--paper:#fffefa;
+ --line:#e5e0d5;--rose:#f3eae5;--shadow:0 12px 32px rgba(45,43,37,.08);
+ --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+button,a{touch-action:manipulation}
+a{color:var(--gold-dark)}
+.topbar{background:#303234;color:#fff;padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;font:14px Arial,sans-serif}
+.topbar strong{letter-spacing:.08em}
+.topbar span{color:#e8dfce}
+header{position:relative;overflow:hidden;background:#444943;color:white;min-height:365px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,39,36,.84),rgba(35,39,36,.38)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85') center 48%/cover}
+.hero-inner{position:relative;max-width:1180px;margin:auto;padding:68px 24px 72px}
+.brand{font: bold 14px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ead8b3}
+h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;font-weight:normal;max-width:700px;margin:20px 0}
+.hero-inner p{font-size:1.22rem;max-width:580px;color:#f3f0e8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:13px 21px;background:var(--gold);color:#242522;font:600 15px Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.65);color:white}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold-dark)}
+.btn.small{padding:9px 15px;min-height:38px;font-size:14px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,254,250,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:6px;padding:9px 18px;overflow-x:auto}
+.nav-inner button{white-space:nowrap;border:0;background:transparent;color:var(--ink);padding:11px 13px;border-radius:999px;font:600 14px Arial,sans-serif;cursor:pointer}
+.nav-inner button:hover,.nav-inner button.active{background:var(--sage-pale);color:#39443a}
+main{max-width:1180px;margin:0 auto;padding:36px 22px 70px}
+section{scroll-margin-top:82px;margin-bottom:58px}
+.section-head{margin-bottom:23px}
+.eyebrow{font:700 12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:normal;margin:7px 0 8px;line-height:1.12}
+h3{font-size:1.35rem;font-weight:normal;margin:0 0 8px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);margin:7px 0 15px}
+.card .symbol{width:43px;height:43px;border-radius:50%;background:var(--sage-pale);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+.card-link{display:inline-flex;gap:7px;align-items:center;color:var(--gold-dark);font:700 14px Arial,sans-serif;text-decoration:none}
+.card-link:hover{text-decoration:underline}
+.feature{background:#eeece4;border-radius:24px;padding:26px;margin:25px 0}
+.notice{border-left:4px solid var(--gold);background:#f5f0e5;padding:15px 18px;border-radius:0 12px 12px 0;color:#514b3e;margin:18px 0}
+.soft{background:var(--sage-pale)}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.field{display:grid;gap:6px;margin:12px 0}
+label{font:600 14px Arial,sans-serif;color:#4c4e4b}
+input,select,textarea{width:100%;border:1px solid #d8d4ca;border-radius:10px;padding:12px 13px;background:#fffefa;color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.results{display:grid;gap:12px;margin-top:17px}
+.result{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.result small{color:var(--muted);font:13px Arial,sans-serif}
+.pill{display:inline-block;background:var(--sage-pale);color:#435044;padding:4px 9px;border-radius:999px;font:12px Arial,sans-serif;margin:4px 4px 4px 0}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.step:before{counter-increment:step;content:counter(step);flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);font:700 14px Arial,sans-serif}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin:10px 0}
+summary{cursor:pointer;font-weight:bold}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+footer{background:#303234;color:#eee;padding:35px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#d1d0c9;max-width:650px}
+.smallprint{font:12px Arial,sans-serif;color:#aaa}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#303234;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);z-index:30;display:none;font:14px Arial,sans-serif;max-width:90vw;text-align:center}
+.admin-panel{border:2px dashed var(--gold);background:#fffdf7}
+.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.admin-row:last-child{border:0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero-inner{padding:54px 20px}.topbar{font-size:12px}main{padding:28px 15px 55px}.card{padding:19px}.nav-inner{padding-left:10px}.nav-inner button{padding:10px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">Best Goodbyes<small>Care • Guidance • Remembering</small></div><div class="row"><span class="demo">PRIVATE BETA · SAMPLE DATA</span><button class="btn secondary small" onclick="resetDemo()">Reset demo</button></div></header>
-<div class="shell">
-<aside><nav id="nav">
-<div class="navlabel">Explore</div>
-<button class="active" data-page="home">⌂ &nbsp; Welcome</button>
-<button data-page="help">♡ &nbsp; Help Me Now</button>
-<button data-page="guidance">☼ &nbsp; Guidance & planning</button>
-<button data-page="wear">♧ &nbsp; What Should I Wear?</button>
-<div class="navlabel">Find support</div>
-<button data-page="directory">⌕ &nbsp; Service directory</button>
-<button data-page="volunteers">♧ &nbsp; Volunteers & charities</button>
-<button data-page="pets">🐾 &nbsp; Community Pet Help</button>
-<div class="navlabel">Remembering</div>
-<button data-page="vault">▤ &nbsp; Memory Vault</button>
-<button data-page="memorials">♡ &nbsp; Forever Remembered</button>
-<button data-page="dates">◷ &nbsp; Special dates</button>
-<button data-page="documents">▣ &nbsp; Important documents</button>
-<div class="navlabel">Your activity</div>
-<button data-page="favourites">☆ &nbsp; Favourites & enquiries</button>
-<button data-page="newsletter">✉ &nbsp; Newsletter</button>
-<div class="navlabel">Management</div>
-<button data-page="admin">⚙ &nbsp; Admin dashboard</button>
-</nav></aside>
-<main id="content"></main>
-</div>
+<div class="topbar"><strong>BEST GOODBYES</strong><span>A calm place to find guidance, support and services</span></div>
+<header id="home">
+ <div class="hero-bg"></div>
+ <div class="hero-inner">
+  <div class="brand">Best Goodbyes</div>
+  <h1>When life changes,<br>we help you find your way.</h1>
+  <p>We organise. We connect. We guide. Practical help, thoughtful planning and support for remembering the people who matter.</p>
+  <div class="hero-actions">
+   <button class="btn" onclick="go('help')">I need help now</button>
+   <button class="btn secondary" onclick="go('planning')">I'm planning ahead</button>
+  </div>
+ </div>
+</header>
+<nav><div class="nav-inner">
+ <button class="active" onclick="go('home',this)">Home</button>
+ <button onclick="go('help',this)">Help me now</button>
+ <button onclick="go('planning',this)">Planning ahead</button>
+ <button onclick="go('services',this)">Find a service</button>
+ <button onclick="go('vehicles',this)">Funeral vehicles</button>
+ <button onclick="go('remember',this)">Remember someone</button>
+ <button onclick="go('community',this)">Community support</button>
+ <button onclick="go('admin',this)">Demo admin</button>
+</div></nav>
+<main>
+<section id="welcome">
+ <div class="section-head"><div class="eyebrow">A little help, at your pace</div><h2>How can we help today?</h2><p class="lead">You don't need to know where to start. Choose the area that feels right and take things one step at a time.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">♡</div><h3>Help Me Now</h3><p>Clear first steps, practical guidance and support when someone has died.</p><a class="card-link" href="#help" onclick="go('help')">Find guidance →</a></article>
+  <article class="card"><div class="symbol">✧</div><h3>Planning Ahead</h3><p>Set out your wishes, practical arrangements and messages for people you love.</p><a class="card-link" href="#planning" onclick="go('planning')">Explore planning →</a></article>
+  <article class="card"><div class="symbol">⌕</div><h3>Find a Service</h3><p>Explore funeral directors, celebrants, florists and other specialist services.</p><a class="card-link" href="#services" onclick="go('services')">Find local services →</a></article>
+  <article class="card"><div class="symbol">♡</div><h3>Remember Someone</h3><p>Create a tribute, gather family stories and plan a memorial page.</p><a class="card-link" href="#remember" onclick="go('remember')">Remember together →</a></article>
+  <article class="card"><div class="symbol">✿</div><h3>Volunteers & Charities</h3><p>Find practical, emotional and community support from trusted organisations.</p><a class="card-link" href="#community" onclick="go('community')">Explore support →</a></article>
+  <article class="card"><div class="symbol">🐾</div><h3>Community Pet Help</h3><p>Help with temporary fostering, pet food, transport and care for beloved animals.</p><a class="card-link" href="#pets" onclick="go('pets')">Find pet support →</a></article>
+ </div>
+</section>
+
+<section id="help">
+ <div class="section-head"><div class="eyebrow">When you need support</div><h2>Help Me Now</h2><p class="lead">If someone has died, it can be difficult to know what to do next. You do not have to do everything at once.</p></div>
+ <div class="two-col">
+  <div class="card"><h3>What has happened?</h3><p>Choose the situation closest to yours to see a little more guidance.</p>
+   <details open><summary>Someone has died</summary><p>Take a moment. If you are with the person and the death has not yet been formally confirmed, contact the appropriate healthcare professional. If the death was unexpected or you are unsure what to do, contact emergency services or the relevant local authority service for advice.</p></details>
+   <details><summary>A death was expected</summary><p>Follow the advice of the healthcare professional or care team involved. They can explain the next steps and who will provide the medical certificate or other paperwork.</p></details>
+   <details><summary>The death was sudden or unexpected</summary><p>Contact emergency services if there is an immediate concern or the death has not been attended. The coroner or procurator fiscal process may apply, depending on where in the UK the death occurred.</p></details>
+   <details><summary>I need help arranging a funeral</summary><p>You can contact a funeral director directly, compare services and ask for a written estimate. You are allowed to ask questions and take time to decide.</p></details>
+   <details><summary>I need emotional or practical support</summary><p>Speak to someone you trust and consider contacting a bereavement charity, local support service or your GP if you need help.</p></details>
+  </div>
+  <div class="card soft"><h3>First steps checklist</h3><div class="steps">
+   <div class="step">Take a moment and contact someone you trust.</div>
+   <div class="step">If the death was expected, follow advice from the attending healthcare professional or care team.</div>
+   <div class="step">Contact a funeral director when you feel ready; you can ask for options and costs.</div>
+   <div class="step">Register the death within the applicable timeframe and check the rules for your part of the UK.</div>
+   <div class="step">Keep notes of calls, documents and questions so you do not have to remember everything.</div>
+  </div><div class="notice"><strong>Please remember:</strong> Procedures and time limits differ across England and Wales, Scotland and Northern Ireland. Always check current official guidance for the place where the death occurred.</div>
+  <p><a href="https://www.gov.uk/after-a-death" target="_blank" rel="noopener">UK Government: What to do after someone dies ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="planning">
+ <div class="section-head"><div class="eyebrow">Your wishes, your way</div><h2>Planning Ahead</h2><p class="lead">A simple place to think things through, write down what matters and prepare information for the people you choose.</p></div>
+ <div class="notice"><strong>Your information stays with you.</strong> This demonstration does not upload your plans or documents. Use the form below to create a downloadable copy on your own device. Store it somewhere you control, such as your own device or trusted cloud storage.</div>
+ <div class="two-col">
+  <div class="card">
+   <h3>My Wishes & Arrangements</h3>
+   <form id="planForm">
+    <div class="field"><label for="planName">Name (optional)</label><input id="planName" placeholder="Your name"></div>
+    <div class="field"><label for="funeralChoice">Funeral preference</label><select id="funeralChoice"><option>Not decided</option><option>Burial</option><option>Cremation</option><option>Natural or woodland burial</option><option>Other / to discuss</option></select></div>
+    <div class="field"><label for="serviceChoice">Service preferences</label><textarea id="serviceChoice" placeholder="Music, readings, flowers, type of service, or anything important to you..."></textarea></div>
+    <div class="field"><label for="messages">Messages for family or friends</label><textarea id="messages" placeholder="Words, thoughts or messages you would like to leave..."></textarea></div>
+    <div class="field"><label for="documents">Important documents inventory — what exists and where is it kept?</label><textarea id="documents" placeholder="For example: Will — solicitor's name / where the original is kept. Do not enter passwords or sensitive document contents."></textarea></div>
+    <div class="field"><label for="dependants">Looking after people, dependants or pets</label><textarea id="dependants" placeholder="People, pets, routines or practical arrangements to consider..."></textarea></div>
+    <div class="field"><label for="contacts">Important contacts / final arrangements</label><textarea id="contacts" placeholder="Names, organisations and contact details you want your family to know..."></textarea></div>
+    <div class="field"><label for="who">Who would you like to share this with?</label><input id="who" placeholder="For example: my partner and children"></div>
+    <div class="field"><label for="when">When should they see it?</label><select id="when"><option>When I choose to share it</option><option>Keep with my personal papers</option><option>Give to my chosen contact</option><option>Discuss with my solicitor or executor</option></select></div>
+    <button class="btn" type="submit">Download my plan</button>
+   </form>
+  </div>
+  <div class="card">
+   <h3>Keep your plans safe — in your own storage</h3>
+   <p>Best Goodbyes helps you prepare and organise. It does not hold your private files.</p>
+   <div class="steps">
+    <div class="step">Fill in the sections that are useful to you. You can leave anything blank.</div>
+    <div class="step">Choose <strong>Download my plan</strong> to save a text copy to your device.</div>
+    <div class="step">Keep it in a place you control, such as your own secure device or cloud account.</div>
+    <div class="step">If you share a document or photo album, use your provider's own permissions, password and expiry settings.</div>
+   </div>
+   <div class="notice">Best Goodbyes does not create or secure third-party sharing links. Check who can open a link, whether a password is needed and how to revoke access with the provider.</div>
+   <h3>Important distinction</h3><p>Personal wishes are helpful guidance, but they are not automatically legally binding. A will, advance decision or other formal document may need specific legal steps. Do not store actual wills, identity documents, financial records or passwords in this demo.</p>
+   <p><a href="https://www.gov.uk/make-will" target="_blank" rel="noopener">Official guidance on making a will ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="section-head"><div class="eyebrow">Find the right people</div><h2>Find a Service</h2><p class="lead">Search the sample directory by service and area. These are demonstration listings, not verified live providers.</p></div>
+ <div class="card">
+  <div class="row">
+   <div class="field" style="flex:2;min-width:190px"><label for="serviceType">What are you looking for?</label><select id="serviceType"><option value="all">All services</option><option>Funeral directors</option><option>Celebrants & religious services</option><option>Florists</option><option>Memorial masons</option><option>Bereavement support</option><option>Funeral catering</option></select></div>
+   <div class="field" style="flex:2;min-width:190px"><label for="serviceLocation">Town or postcode</label><input id="serviceLocation" placeholder="e.g. Reading"></div>
+   <div class="field" style="align-self:end"><button class="btn" type="button" onclick="searchServices()">Search directory</button></div>
+  </div>
+  <div class="notice">For this beta, the directory uses sample listings so you can try the layout. A live directory would need real providers, location data and a verification process.</div>
+  <div id="serviceResults" class="results"></div>
+ </div>
+ <div class="grid" style="margin-top:18px">
+  <article class="card"><div class="symbol">✿</div><h3>Celebrants & Religious Services</h3><p>Independent funeral celebrants, humanist, civil and interfaith celebrants, vicars, church ministers, priests, rabbis, imams and other faith leaders.</p><span class="pill">Book independently</span><span class="pill">Religious or non-religious</span></article>
+  <article class="card"><div class="symbol">⚘</div><h3>Florists</h3><p>Funeral flowers, wreaths, personal tributes and simple arrangements.</p></article>
+  <article class="card"><div class="symbol">▤</div><h3>Memorial Masons</h3><p>Headstones, inscriptions, restoration and memorial plaques.</p></article>
+ </div>
+</section>
+
+<section id="vehicles">
+ <div class="section-head"><div class="eyebrow">A personal tribute</div><h2>Funeral Vehicle Finder</h2><p class="lead">Explore specialist funeral vehicles and personal tribute choices — from traditional hearses to something wonderfully individual.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">♧</div><h3>Traditional hearses</h3><p>Classic black or other traditional funeral hearses.</p></article>
+  <article class="card"><div class="symbol">♘</div><h3>Horse-drawn hearses</h3><p>Traditional horse-drawn funeral carriages.</p></article>
+  <article class="card"><div class="symbol">🏍</div><h3>Motorcycle hearses</h3><p>Motorcycle and specialist sidecar hearses.</p></article>
+  <article class="card"><div class="symbol">✧</div><h3>Vintage & classic hearses</h3><p>Vintage, classic and period funeral vehicles.</p></article>
+  <article class="card"><div class="symbol">◇</div><h3>Alternative-colour hearses</h3><p>White, silver and other alternative-colour options.</p></article>
+  <article class="card"><div class="symbol">▰</div><h3>Funeral limousines</h3><p>Family and guest transport for the day.</p></article>
+  <article class="card"><div class="symbol">✦</div><h3>Unique tribute vehicles</h3><p>Specialist vehicles chosen to reflect a person's life.</p></article>
+  <article class="card"><div class="symbol">🚜</div><h3>Personal tribute vehicles</h3><p>For example, a tractor or another meaningful vehicle.</p></article>
+  <article class="card"><div class="symbol">⌕</div><h3>Search by area and type</h3><p>In a live version, compare providers, photos, availability and contact details.</p></article>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="row">
+   <div class="field" style="flex:1;min-width:170px"><label for="vehicleType">Vehicle type</label><select id="vehicleType"><option>Any funeral vehicle</option><option>Traditional hearse</option><option>Horse-drawn hearse</option><option>Motorcycle hearse</option><option>Vintage or classic hearse</option><option>White or silver hearse</option><option>Funeral limousine</option><option>Personal tribute vehicle</option></select></div>
+   <div class="field" style="flex:1;min-width:170px"><label for="vehicleArea">Town or postcode</label><input id="vehicleArea" placeholder="e.g. Reading"></div>
+   <div class="field" style="align-self:end"><button class="btn" onclick="toast('Sample vehicle search complete. Live providers will be added in a future version.')" type="button">Search vehicles</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="remember">
+ <div class="section-head"><div class="eyebrow">Stories worth keeping</div><h2>Remember Someone</h2><p class="lead">A gentle space to plan a tribute, celebrate a life and bring family memories together.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">♡</div><h3>Memorial page planner</h3><p>Plan a page with a biography, important dates, photographs and messages.</p></article>
+  <article class="card"><div class="symbol">⌂</div><h3>Family tree planner</h3><p>Map family connections and note stories to ask relatives about.</p></article>
+  <article class="card"><div class="symbol">✎</div><h3>Life story & tributes</h3><p>Collect memories, milestones, favourite sayings and messages.</p></article>
+ </div>
+ <div class="two-col" style="margin-top:18px">
+  <div class="card"><h3>Start a tribute outline</h3>
+   <div class="field"><label for="memName">Person's name</label><input id="memName" placeholder="Name to remember"></div>
+   <div class="field"><label for="memDates">Dates (optional)</label><input id="memDates" placeholder="For example, 1948–2026"></div>
+   <div class="field"><label for="memStory">A little about their life</label><textarea id="memStory" placeholder="What made them who they were? What would people remember?"></textarea></div>
+   <div class="field"><label for="memMessage">A message or tribute</label><textarea id="memMessage" placeholder="A few words from family or friends..."></textarea></div>
+   <button class="btn" onclick="downloadTribute()">Download tribute outline</button>
+  </div>
+  <div class="card soft"><h3>Photos and videos</h3><p>You can organise a photo or video collection using a storage service you already use. Best Goodbyes does not upload or host media.</p><p>When sharing an album, check the provider's access settings and make sure you are comfortable with who can view or download it.</p><h3>Special dates</h3><p>Use your phone or computer calendar for birthdays, anniversaries and remembrance dates. This demo can create a calendar reminder file for you.</p>
+   <div class="field"><label for="dateTitle">Reminder title</label><input id="dateTitle" placeholder="e.g. Mum's birthday"></div>
+   <div class="field"><label for="dateValue">Date</label><input id="dateValue" type="date"></div>
+   <button class="btn outline" onclick="downloadCalendar()">Download calendar reminder</button>
+  </div>
+ </div>
+</section>
+
+<section id="community">
+ <div class="section-head"><div class="eyebrow">People helping people</div><h2>Volunteers, Charities & Community Support</h2><p class="lead">Support can be practical, emotional, online or face-to-face. Any help should be agreed freely between the family and the volunteer or organisation.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">♡</div><h3>Bereavement charities</h3><p>Find organisations offering listening support, information and specialist help.</p></article>
+  <article class="card"><div class="symbol">✿</div><h3>Community volunteers</h3><p>Practical help, company, errands and local support where appropriate.</p></article>
+  <article class="card"><div class="symbol">⌁</div><h3>Online support</h3><p>Remote conversations, signposting and help finding useful information.</p></article>
+ </div>
+ <div class="notice">A real service would verify participating organisations and volunteers, protect personal information, agree safeguarding standards and provide a clear way to report concerns.</div>
+</section>
+
+<section id="pets">
+ <div class="section-head"><div class="eyebrow">Because pets are family too</div><h2>Community Pet Help Network</h2><p class="lead">Practical support for people who are unwell, bereaved or facing difficult circumstances and need help caring for their animals.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">🐾</div><h3>Temporary fostering</h3><p>Short-term care while an owner receives support or makes arrangements.</p></article>
+  <article class="card"><div class="symbol">♡</div><h3>Pet food assistance</h3><p>Help finding food banks and animal welfare organisations.</p></article>
+  <article class="card"><div class="symbol">⌁</div><h3>Vet transport</h3><p>Help arranging transport to veterinary appointments where available.</p></article>
+ </div>
+ <div class="notice">The live network must use consent-based referrals, appropriate checks, safeguarding, clear responsibility for animal welfare and moderation of participating offers. Sample content only in this demo.</div>
+</section>
+
+<section id="wear">
+ <div class="section-head"><div class="eyebrow">A question many people ask</div><h2>What Should I Wear?</h2><p class="lead">There is no single right choice. The family, person arranging the service or celebrant may be able to advise on the tone of the occasion.</p></div>
+ <div class="grid">
+  <article class="card"><h3>Traditional</h3><p>Dark, smart clothing is often chosen, but it is not compulsory unless the family requests it.</p></article>
+  <article class="card"><h3>Smart casual</h3><p>A neat, comfortable outfit can be appropriate for a relaxed celebration of life.</p></article>
+  <article class="card"><h3>Colours and personal touches</h3><p>Some families invite guests to wear a favourite colour or something that reflects the person.</p></article>
+ </div>
+</section>
+
+<section id="admin">
+ <div class="section-head"><div class="eyebrow">Demonstration only</div><h2>Admin Dashboard</h2><p class="lead">A preview of the controls a Best Goodbyes team could use to manage listings and community standards.</p></div>
+ <div class="card admin-panel">
+  <div class="row" style="justify-content:space-between"><h3>Moderation overview</h3><span class="pill">Sample admin view</span></div>
+  <div class="grid">
+   <div class="card"><small>Pending listings</small><h2 id="pendingCount">3</h2></div>
+   <div class="card"><small>Volunteer checks</small><h2>2</h2></div>
+   <div class="card"><small>Reports to review</small><h2>1</h2></div>
+  </div>
+  <h3 style="margin-top:22px">Sample listings awaiting review</h3>
+  <div id="adminListings">
+   <div class="admin-row"><div><strong>Willow & Stone Funeral Care</strong><br><small>Funeral director · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>
+   <div class="admin-row"><div><strong>Kindred Farewell Celebrants</strong><br><small>Celebrant · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>
+   <div class="admin-row"><div><strong>Reading Pet Support Group</strong><br><small>Community pet help · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>
+  </div>
+  <hr><h3>Demo controls</h3><p>Approvals only change this page while it is open. There is no real verification, account suspension, reporting system or administrative audit log connected.</p>
+  <button class="btn outline" onclick="resetDemo()">Reset demo listings</button>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-head"><div class="eyebrow">Our promise</div><h2>We organise. We connect. We guide.</h2><p class="lead">Best Goodbyes is designed to help people find their next step without adding pressure or unnecessary complexity.</p></div>
+ <div class="feature"><h3>Privacy by design</h3><p>This is a standalone demonstration. It does not create an account, send a form to a server or upload your plans, photos or documents. Downloads are saved by your browser to your device. If you choose to use an external service, that provider's privacy and sharing settings apply.</p></div>
+ <p class="smallprint">Demo notice: Sample providers, people, charities and interactions are fictional and are included only to demonstrate the proposed website. This is not an emergency service or legal advice. Always use current official guidance for your circumstances.</p>
+</section>
+</main>
+<footer><div class="footer-inner"><div><strong style="letter-spacing:.14em">BEST GOODBYES</strong><p>We organise. We connect. We guide.</p></div><div><p>Thoughtful guidance for life's difficult moments.</p><p class="smallprint">Private beta concept · Standalone HTML demonstration</p></div></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-const seed={
-businesses:[
-{id:1,name:"Willow & Finch Funeral Care",type:"Funeral director",area:"Northbridge",cost:"Guide prices available",status:"Approved",description:"Independent family funeral service. Sample listing."},
-{id:2,name:"Meadowlight Florists",type:"Florist",area:"Northbridge",cost:"From £35 (sample)",status:"Approved",description:"Seasonal flowers and tribute arrangements. Sample listing."},
-{id:3,name:"Gentle Path Bereavement Support",type:"Support service",area:"Online / Northbridge",cost:"Free",status:"Approved",description:"Listening support and signposting. Sample listing."},
-{id:4,name:"Harbour Memorial Masonry",type:"Memorial mason",area:"Westford",cost:"Request a quote",status:"Pending",description:"Sample business awaiting administrator approval."}],
-volunteers:[{id:1,name:"Alex Morgan",kind:"Volunteer",area:"Northbridge",offer:"Friendly check-ins and practical errands",status:"Verified"},{id:2,name:"Paws & People Community Trust",kind:"Charity",area:"Countywide",offer:"Pet food support and temporary fostering",status:"Verified"},{id:3,name:"Jamie Reed",kind:"Volunteer",area:"Westford",offer:"Online support and help with shopping",status:"Pending"}],
-memorials:[{id:1,name:"Eleanor May Carter",years:"1942–2024",story:"A much-loved gardener who found joy in family, music and cups of tea in the sunshine.",visibility:"Public",status:"Approved"}],
-requests:[{id:1,kind:"Pet support",name:"Sample family",detail:"Temporary pet food support requested",area:"Northbridge",status:"New"},{id:2,kind:"Business enquiry",name:"Sample visitor",detail:"Asked for information about funeral arrangements",area:"Online",status:"New"}],
-favourites:[],enquiries:[],reminders:[],vaultEntries:[]
-};
-let data;
-function load(){try{data=JSON.parse(localStorage.getItem("bgDemoData"))||structuredClone(seed)}catch(e){data=JSON.parse(JSON.stringify(seed))}}
-function save(){localStorage.setItem("bgDemoData",JSON.stringify(data))}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function page(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));const f=pages[p]||pages.home;document.getElementById("content").innerHTML=f();window.scrollTo(0,0)}
-function heading(t,sub=""){return `<h1 class="page">${t}</h1><p class="muted">${sub}</p>`}
-function card(t,d,icon="♡",btn=""){return `<div class="card"><div class="heroicon">${icon}</div><h3>${t}</h3><p>${d}</p>${btn}</div>`}
-function home(){return `<section class="welcome"><h1>A little help, when it matters most.</h1><p>Welcome to Best Goodbyes — a place to find practical guidance, trusted support and thoughtful ways to remember those who matter. Take things at your own pace.</p><div class="actions"><button class="btn" onclick="page('help')">Find help now</button><button class="btn secondary" onclick="page('memorials')">Remember someone</button></div></section>
-<div class="grid">${card("Help Me Now","Find guidance, practical help and support services.","♡",'<button class="btn secondary" onclick="page(\'help\')">Explore help</button>')}${card("Plan with confidence","Clear information about arrangements, costs and choices.","☼",'<button class="btn secondary" onclick="page(\'guidance\')">Read guidance</button>')}${card("Forever Remembered","Create a place to celebrate a life and share memories.","✧",'<button class="btn secondary" onclick="page(\'memorials\')">View memorials</button>')}${card("Community support","Discover volunteers, charities and pet assistance.","♧",'<button class="btn secondary" onclick="page(\'volunteers\')">Find support</button>')}</div>
-<div class="notice"><b>A note about this demonstration:</b> This is a private beta using fictional sample entries. Forms and changes work locally in this browser. Nothing is sent to a real organisation.</div>
-<h2>Start wherever feels right</h2><div class="grid">${card("Find a local service","Browse sample funeral, floral and memorial services.","⌕",'<button class="btn secondary" onclick="page(\'directory\')">Browse directory</button>')}${card("Keep important details together","Try the private Memory Vault and document inventory.","▤",'<button class="btn secondary" onclick="page(\'vault\')">Open Memory Vault</button>')}${card("Support for pets","Explore fostering, food and veterinary transport support.","🐾",'<button class="btn secondary" onclick="page(\'pets\')">Explore pet help</button>')}</div>`}
-function help(){return `${heading("Help Me Now","You don't have to work everything out at once. Choose the kind of help you need.")}<div class="grid">${card("Someone has died","First steps, who to contact and what can wait.","♡",'<button class="btn secondary" onclick="page(\'guidance\')">View first steps</button>')}${card("I need emotional support","Find listening services, bereavement organisations and community help.","☼",'<button class="btn secondary" onclick="page(\'volunteers\')">Find support</button>')}${card("I need practical help","Explore local services, volunteers and charities.","♧",'<button class="btn secondary" onclick="page(\'directory\')">Find services</button>')}${card("I'm worried about my pet","Look for temporary fostering, food or transport support.","🐾",'<button class="btn secondary" onclick="page(\'pets\')">Pet help</button>')}</div><div class="notice">If someone is in immediate danger or needs urgent medical help in the UK, call 999. For urgent but non-emergency medical advice, use NHS 111.</div>`}
-function guidance(){return `${heading("Guidance & planning","Plain-language starting points for difficult decisions. This sample content is general information, not legal or financial advice.")}<div class="card"><h3>When someone dies: first steps</h3><ol><li>Take a moment and contact someone you trust.</li><li>If the death was expected, follow the advice of the attending healthcare professional.</li><li>Register the death within the applicable UK timeframe and check local requirements.</li><li>Contact the relevant funeral director when you feel ready.</li><li>Keep notes of calls, documents and questions.</li></ol></div><div class="grid">${card("Funeral arrangements","Understand burial, cremation, direct cremation and personal choices.","♡")}${card("Costs and financial help","Ask providers for itemised quotes and check whether support may be available.","£")}${card("Wills and estate matters","Find appropriate legal guidance and avoid sharing passwords or sensitive documents.","▣")}${card("Grief and bereavement","There is no single right way to grieve. Support is available at different stages.","☼")}</div><div class="notice">Information in this demo is illustrative. Check current official UK guidance and obtain professional advice for individual circumstances.</div>`}
-function wear(){return `${heading("What Should I Wear?","Gentle, practical clothing guidance for funerals and remembrance occasions.")}<div class="grid">${card("Traditional funeral","Dark or muted colours are often suitable, unless the family has requested something different.","♧")}${card("Celebration of life","The family may invite brighter colours, a favourite colour or relaxed clothing.","✧")}${card("Religious or cultural service","Check with the family or organiser about any specific customs or clothing expectations.","♡")}</div><div class="card"><h3>A few reassuring tips</h3><ul><li>Comfort and respectful choices matter more than buying something new.</li><li>Check the invitation for a dress code.</li><li>For outdoor services, consider weather-appropriate footwear and layers.</li><li>If unsure, ask the organiser quietly beforehand.</li></ul></div>`}
-function directory(){return `${heading("Service directory","Explore fictional listings for the beta. Search by name, service or area.")}<div class="card"><div class="formgrid"><div class="field"><label>Search</label><input id="dirSearch" placeholder="e.g. florist, Northbridge" oninput="renderDirectory()"></div><div class="field"><label>Service type</label><select id="dirType" onchange="renderDirectory()"><option value="">All services</option><option>Funeral director</option><option>Florist</option><option>Support service</option><option>Memorial mason</option></select></div></div><div id="directoryResults"></div></div><div class="card"><h3>Are you a service provider?</h3><p>Submit a sample listing for administrator review.</p><form onsubmit="submitBusiness(event)"><div class="formgrid"><div class="field"><label>Business name</label><input required name="name"></div><div class="field"><label>Service type</label><input required name="type"></div><div class="field"><label>Town / area</label><input required name="area"></div></div><div class="field"><label>Short description</label><textarea name="description" required></textarea></div><button class="btn">Submit listing for approval</button></form></div>`}
-function renderDirectory(){let q=(document.getElementById("dirSearch")?.value||"").toLowerCase(),t=document.getElementById("dirType")?.value||"";let list=data.businesses.filter(b=>b.status==="Approved"&&(!t||b.type===t)&&[b.name,b.type,b.area,b.description].join(" ").toLowerCase().includes(q));document.getElementById("directoryResults").innerHTML=list.length?list.map(b=>`<div class="item"><strong>${esc(b.name)}</strong> <span class="tag">${esc(b.type)}</span><p>${esc(b.description)} · ${esc(b.area)} · ${esc(b.cost)}</p><div class="actions"><button class="btn secondary small" onclick="favourite(${b.id})">☆ Save</button><button class="btn secondary small" onclick="enquire(${b.id})">Send enquiry</button></div></div>`).join(""):"<p class='muted'>No approved sample listings match that search.</p>"}
-function submitBusiness(e){e.preventDefault();let f=new FormData(e.target);data.businesses.push({id:Date.now(),name:f.get("name"),type:f.get("type"),area:f.get("area"),description:f.get("description"),cost:"Not supplied",status:"Pending"});save();e.target.reset();alert("Sample listing submitted. It is now waiting for administrator approval.");page("directory")}
-function volunteers(){return `${heading("Volunteers & charities","Find sample community support. Offers are voluntary and should always be agreed directly with the family.")}<div class="card"><h3>Verified support directory</h3>${data.volunteers.filter(v=>v.status==="Verified").map(v=>`<div class="item"><strong>${esc(v.name)}</strong> <span class="tag">Verified sample</span><p>${esc(v.kind)} · ${esc(v.area)}</p><p>${esc(v.offer)}</p><button class="btn secondary small" onclick="requestSupport('${esc(v.name)}')">Ask about support</button></div>`).join("")}</div><div class="card"><h3>Offer your time or organisation's support</h3><form onsubmit="submitVolunteer(event)"><div class="formgrid"><div class="field"><label>Name / organisation</label><input name="name" required></div><div class="field"><label>Type</label><select name="kind"><option>Volunteer</option><option>Charity</option></select></div><div class="field"><label>Area</label><input name="area" required></div></div><div class="field"><label>What support can you offer?</label><textarea name="offer" required></textarea></div><button class="btn">Submit for verification</button></form></div><div class="notice">Volunteer support must be consent-led, mutually agreed and appropriately safeguarded. Verification shown here is simulated.</div>`}
-function submitVolunteer(e){e.preventDefault();let f=new FormData(e.target);data.volunteers.push({id:Date.now(),name:f.get("name"),kind:f.get("kind"),area:f.get("area"),offer:f.get("offer"),status:"Pending"});save();e.target.reset();alert("Thank you. Your sample application is awaiting verification.");page("volunteers")}
-function pets(){return `${heading("Community Pet Help Network","A compassionate, approved network supporting pets and the people who love them.")}<div class="grid">${card("Temporary fostering","Explore short-term care when an owner is unwell, bereaved or facing a crisis.","🐾")}${card("Pet food assistance","Find sample offers of food, essentials and supplies.","♡")}${card("Veterinary transport","Request help getting a pet to an appointment where practical support is available.","＋")}</div><div class="notice">Requests are private in this demo. Real services would require consent, safeguarding, suitable checks and careful protection of family and animal welfare information.</div><div class="card"><h3>Make a private sample request</h3><form onsubmit="submitRequest(event,'Pet support')"><div class="formgrid"><div class="field"><label>Your preferred name</label><input name="name" required></div><div class="field"><label>Town / area</label><input name="area" required></div><div class="field"><label>Type of help</label><select name="detail"><option>Temporary fostering</option><option>Pet food or supplies</option><option>Transport to a veterinary appointment</option><option>Other practical pet support</option></select></div></div><div class="field"><label>Anything else to explain? (optional)</label><textarea name="extra"></textarea></div><button class="btn">Save sample request</button></form></div>`}
-function vault(){return `${heading("Memory Vault","A private space to organise family memories and stories. All entries here stay in this browser for this demo.")}<div class="notice">Use fictional information only. This demonstration does not provide secure cloud storage, account permissions or real media uploads.</div><div class="card"><h3>Family tree – sample Carter family</h3><div class="tree"><div class="person"><b>Arthur Carter</b><small>1915–1988</small></div><div class="person"><b>Margaret Carter</b><small>1918–2001</small></div><div class="person"><b>Eleanor Carter</b><small>1942–2024</small></div><div class="person"><b>Peter Carter</b><small>1945–2019</small></div><div class="person"><b>Anna Carter</b><small>1968–</small></div></div></div><div class="card"><h3>Add a memory or family profile</h3><form onsubmit="saveMemory(event)"><div class="formgrid"><div class="field"><label>Person / memory title</label><input name="title" required></div><div class="field"><label>Type</label><select name="kind"><option>Biography</option><option>Family profile</option><option>Written memory</option><option>Future message</option><option>Photo / video / audio note</option></select></div><div class="field"><label>Who may view it?</label><select name="privacy"><option>Private</option><option>Selected family contributors</option><option>Shared memorial link</option></select></div></div><div class="field"><label>Story or description</label><textarea name="body" required></textarea></div><button class="btn">Save to this demo vault</button></form></div><div class="card"><h3>Your saved entries</h3>${data.vaultEntries.length?data.vaultEntries.map(x=>`<div class="item"><strong>${esc(x.title)}</strong> <span class="tag private">${esc(x.privacy)}</span><p>${esc(x.kind)} · ${esc(x.body)}</p></div>`).join(""):"<p class='muted'>No personal demo entries yet.</p>"}</div>`}
-function saveMemory(e){e.preventDefault();let f=new FormData(e.target);data.vaultEntries.push({title:f.get("title"),kind:f.get("kind"),privacy:f.get("privacy"),body:f.get("body")});save();page("vault")}
-function memorials(){return `${heading("Forever Remembered","Thoughtful memorial spaces to celebrate a life, share memories and leave messages.")}<div class="card"><h3>Sample memorial pages</h3>${data.memorials.filter(m=>m.status==="Approved").map(m=>`<div class="item"><strong>${esc(m.name)}</strong> <span class="tag">${esc(m.years)}</span> <span class="tag">${esc(m.visibility)}</span><p>${esc(m.story)}</p><div class="actions"><button class="btn secondary small" onclick="candle('${esc(m.name)}')">🕯 Light a candle</button><button class="btn secondary small" onclick="gift('${esc(m.name)}')">♡ Leave a tribute</button></div></div>`).join("")}</div><div class="card"><h3>Request a memorial page</h3><form onsubmit="submitMemorial(event)"><div class="formgrid"><div class="field"><label>Name to remember</label><input name="name" required></div><div class="field"><label>Years (optional)</label><input name="years" placeholder="e.g. 1940–2025"></div><div class="field"><label>Visibility</label><select name="visibility"><option>Private</option><option>Public</option></select></div></div><div class="field"><label>A few words about them</label><textarea name="story" required></textarea></div><button class="btn">Submit memorial for moderation</button></form></div><div class="notice">Memorials and contributions can be public or private, subject to consent, moderation and the wishes of the family.</div>`}
-function submitMemorial(e){e.preventDefault();let f=new FormData(e.target);data.memorials.push({id:Date.now(),name:f.get("name"),years:f.get("years"),visibility:f.get("visibility"),story:f.get("story"),status:"Pending"});save();alert("Your sample memorial has been submitted for moderation.");page("memorials")}
-function candle(n){alert("A sample remembrance candle has been lit for "+n+".")}
-function gift(n){let msg=prompt("Write a short sample tribute for "+n+":");if(msg)alert("Your sample tribute has been saved for moderation: "+msg)}
-function dates(){return `${heading("Special dates","A private reminder list for birthdays, anniversaries and remembrance dates.")}<div class="notice">Dates and preferences are private in this browser demo. There are no emails, notifications or public displays.</div><div class="card"><h3>Add a reminder</h3><form onsubmit="addReminder(event)"><div class="formgrid"><div class="field"><label>Reminder name</label><input name="name" required></div><div class="field"><label>Date</label><input type="date" name="date" required></div><div class="field"><label>Reminder type</label><select name="kind"><option>Birthday</option><option>Anniversary</option><option>Remembrance date</option><option>Other</option></select></div></div><button class="btn">Save private reminder</button></form></div><div class="card"><h3>Your reminders</h3>${data.reminders.length?data.reminders.map((r,i)=>`<div class="item"><strong>${esc(r.name)}</strong> · ${esc(r.date)} <span class="tag private">${esc(r.kind)}</span><button class="btn warn small" onclick="deleteReminder(${i})">Delete</button></div>`).join(""):"<p class='muted'>No reminders saved.</p>"}</div>`}
-function addReminder(e){e.preventDefault();let f=new FormData(e.target);data.reminders.push({name:f.get("name"),date:f.get("date"),kind:f.get("kind")});save();page("dates")}
-function deleteReminder(i){data.reminders.splice(i,1);save();page("dates")}
-function documents(){return `${heading("My Important Documents","A private inventory to help families know what exists and where it is kept.")}<div class="notice"><b>Privacy by design:</b> Record document names and storage locations only. Do not upload wills, passports, bank details, passwords, identity documents or medical records into this demo.</div><div class="card"><h3>Add an inventory entry</h3><form onsubmit="addDocument(event)"><div class="formgrid"><div class="field"><label>Document type</label><select name="kind"><option>Will</option><option>Insurance paperwork</option><option>Property documents</option><option>Funeral plan</option><option>Important contact list</option><option>Other</option></select></div><div class="field"><label>Where is it kept?</label><input name="where" required placeholder="e.g. Home filing cabinet"></div><div class="field"><label>Who knows where it is?</label><input name="who" placeholder="Optional"></div></div><button class="btn">Add to inventory</button></form></div><div class="card"><h3>Sample checklist</h3><ul><li>Will – solicitor / secure home storage</li><li>Insurance documents – labelled folder</li><li>Property paperwork – home filing cabinet</li></ul><p class="muted">Sample entries only; do not treat them as your own records.</p><h3>Your inventory entries</h3><div id="docEntries"><p class="muted">No additional entries yet.</p></div></div>`}
-let docs=[];
-function addDocument(e){e.preventDefault();let f=new FormData(e.target);docs.push({kind:f.get("kind"),where:f.get("where"),who:f.get("who")});document.getElementById("docEntries").innerHTML=docs.map(d=>`<div class="item"><strong>${esc(d.kind)}</strong><p>Stored: ${esc(d.where)} · Knows: ${esc(d.who||"Not specified")}</p></div>`).join("");e.target.reset()}
-function favourites(){return `${heading("Favourites & enquiries","Keep track of services you have saved and try the sample enquiry workflow.")}<div class="card"><h3>Saved services</h3>${data.favourites.length?data.favourites.map(id=>{let b=data.businesses.find(x=>x.id===id);return b?`<div class="item"><strong>${esc(b.name)}</strong><p>${esc(b.type)} · ${esc(b.area)}</p></div>`:""}).join(""):"<p class='muted'>No favourites yet. Save a service from the directory.</p>"}</div><div class="card"><h3>Sample enquiries</h3>${data.enquiries.length?data.enquiries.map(e=>`<div class="item"><strong>${esc(e.business)}</strong><p>${esc(e.message)}</p><span class="tag pending">Demo only</span></div>`).join(""):"<p class='muted'>No enquiries submitted.</p>"}</div>`}
-function favourite(id){if(!data.favourites.includes(id))data.favourites.push(id);save();alert("Added to your demo favourites.");}
-function enquire(id){let b=data.businesses.find(x=>x.id===id);let msg=prompt("Write a sample enquiry to "+b.name+":");if(msg){data.enquiries.push({business:b.name,message:msg});save();alert("Sample enquiry saved locally. It has not been sent.");}}
-function requestSupport(name){let msg=prompt("What would you like to ask "+name+"?");if(msg){data.requests.push({id:Date.now(),kind:"Support enquiry",name:"Demo visitor",detail:name+": "+msg,area:"Not specified",status:"New"});save();alert("Sample support enquiry saved for the admin demo.");}}
-function submitRequest(e,kind){e.preventDefault();let f=new FormData(e.target);data.requests.push({id:Date.now(),kind,name:f.get("name"),area:f.get("area"),detail:f.get("detail")+(f.get("extra")?": "+f.get("extra"):""),status:"New"});save();e.target.reset();alert("Your sample request has been saved privately in this demo.");}
-function newsletter(){return `${heading("Newsletter","Try the sample newsletter sign-up. No email is sent and no mailing list is created.")}<div class="card"><h3>Keep in touch</h3><form onsubmit="event.preventDefault();alert('Demo sign-up recorded only on this screen. No email has been sent or stored.');this.reset()"><div class="field"><label>Email address (use a fictional test address)</label><input type="email" required placeholder="demo@example.test"></div><label><input type="checkbox" required style="width:auto"> I agree to the sample newsletter demonstration.</label><p class="muted">A real service would require clear consent, unsubscribe controls and a privacy notice.</p><button class="btn">Try sign-up</button></form></div>`}
-function admin(){return `${heading("Administration dashboard","Sample moderation workspace. Actions update this browser's demo data only.")}<div class="grid"><div class="card"><p>Business applications</p><div class="stat">${data.businesses.filter(x=>x.status==="Pending").length}</div></div><div class="card"><p>Volunteer / charity checks</p><div class="stat">${data.volunteers.filter(x=>x.status==="Pending").length}</div></div><div class="card"><p>Memorials awaiting review</p><div class="stat">${data.memorials.filter(x=>x.status==="Pending").length}</div></div><div class="card"><p>New requests</p><div class="stat">${data.requests.filter(x=>x.status==="New").length}</div></div></div><div class="card"><h3>Business approvals</h3>${data.businesses.map(b=>`<div class="item"><strong>${esc(b.name)}</strong> · ${esc(b.type)} · ${esc(b.area)} <span class="tag ${b.status==="Pending"?"pending":""}">${esc(b.status)}</span>${b.status==="Pending"?`<div class="actions"><button class="btn small" onclick="moderate('businesses',${b.id},'Approved')">Approve</button><button class="btn warn small" onclick="moderate('businesses',${b.id},'Rejected')">Reject</button></div>`:""}</div>`).join("")}</div><div class="card"><h3>Volunteer and charity verification</h3>${data.volunteers.map(v=>`<div class="item"><strong>${esc(v.name)}</strong> · ${esc(v.kind)} <span class="tag ${v.status==="Pending"?"pending":""}">${esc(v.status)}</span><p>${esc(v.offer)}</p>${v.status==="Pending"?`<div class="actions"><button class="btn small" onclick="moderate('volunteers',${v.id},'Verified')">Verify</button><button class="btn warn small" onclick="moderate('volunteers',${v.id},'Rejected')">Reject</button></div>`:""}</div>`).join("")}</div><div class="card"><h3>Memorial moderation</h3>${data.memorials.map(m=>`<div class="item"><strong>${esc(m.name)}</strong> · ${esc(m.visibility)} <span class="tag ${m.status==="Pending"?"pending":""}">${esc(m.status)}</span><p>${esc(m.story)}</p>${m.status==="Pending"?`<div class="actions"><button class="btn small" onclick="moderate('memorials',${m.id},'Approved')">Approve</button><button class="btn warn small" onclick="moderate('memorials',${m.id},'Rejected')">Reject</button></div>`:""}</div>`).join("")}</div><div class="card"><h3>Support requests and reports</h3>${data.requests.map(r=>`<div class="item"><strong>${esc(r.kind)}</strong> · ${esc(r.name)} <span class="tag pending">${esc(r.status)}</span><p>${esc(r.detail)} · ${esc(r.area)}</p><button class="btn secondary small" onclick="closeRequest(${r.id})">Mark reviewed</button></div>`).join("")||"<p class='muted'>No requests.</p>"}</div><div class="card"><h3>Administrative controls</h3><p>Demonstration of moderation, approvals, request review and reset. Real account suspension, audit logs, role permissions and secure administration require a server-side system.</p><button class="btn warn" onclick="resetDemo()">Reset all demo data</button></div>`}
-function moderate(group,id,status){let x=data[group].find(a=>a.id===id);if(x){x.status=status;save();page("admin")}}
-function closeRequest(id){let x=data.requests.find(a=>a.id===id);if(x)x.status="Reviewed";save();page("admin")}
-function resetDemo(){if(confirm("Reset the demo and remove all changes saved in this browser?")){localStorage.removeItem("bgDemoData");load();docs=[];page("home")}}
-const pages={home,help,guidance,wear,directory,volunteers,pets,vault,memorials,dates,documents,favourites,newsletter,admin};
-document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)page(b.dataset.page)});
-load();page("home");
+const sampleServices=[
+ {name:"Willow & Stone Funeral Care",type:"Funeral directors",area:"Reading",detail:"Independent funeral care · Sample listing",tags:"Arrangements · Family support"},
+ {name:"Kindred Farewell Celebrants",type:"Celebrants & religious services",area:"Reading",detail:"Independent civil and humanist celebrants · Sample listing",tags:"Civil · Humanist · Personal ceremonies"},
+ {name:"St Anne's Parish Team",type:"Celebrants & religious services",area:"Reading",detail:"Church ministers and funeral service support · Sample listing",tags:"Church · Religious service"},
+ {name:"Meadow & Bloom Floristry",type:"Florists",area:"Reading",detail:"Funeral flowers and personal tributes · Sample listing",tags:"Wreaths · Flowers"},
+ {name:"Everlasting Memorials",type:"Memorial masons",area:"Reading",detail:"Memorial stones and inscriptions · Sample listing",tags:"Headstones · Inscriptions"},
+ {name:"The Listening Place",type:"Bereavement support",area:"Reading",detail:"Community listening and signposting · Sample listing",tags:"Support · Listening"},
+ {name:"Gather & Share Catering",type:"Funeral catering",area:"Reading",detail:"Simple reception catering · Sample listing",tags:"Catering · Reception"}
+];
+function go(id,btn){
+ const el=document.getElementById(id); if(el){el.scrollIntoView({behavior:"smooth",block:"start"});}
+ document.querySelectorAll('.nav-inner button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
+function searchServices(){
+ const type=document.getElementById('serviceType').value.toLowerCase();
+ const area=document.getElementById('serviceLocation').value.trim().toLowerCase();
+ const matches=sampleServices.filter(s=>(type==='all'||s.type.toLowerCase()===type)&&(!area||s.area.toLowerCase().includes(area)||area.includes('reading')));
+ const out=document.getElementById('serviceResults');
+ out.innerHTML=matches.length?matches.map(s=>`<div class="result"><div class="row" style="justify-content:space-between"><strong>${s.name}</strong><span class="pill">Sample listing</span></div><small>${s.type} · ${s.area}</small><p>${s.detail}</p><small>${s.tags}</small></div>`).join(''):'<div class="result">No sample listings match that search. Try Reading or choose another service type.</div>';
+}
+searchServices();
+document.getElementById('planForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const fields=[['Name',v('planName')],['Funeral preference',v('funeralChoice')],['Service preferences',v('serviceChoice')],['Messages for family or friends',v('messages')],['Important documents inventory',v('documents')],['Looking after people, dependants or pets',v('dependants')],['Important contacts / final arrangements',v('contacts')],['Who should see this',v('who')],['When should they see it',v('when')]];
+ const body='BEST GOODBYES — MY WISHES & ARRANGEMENTS\n\n'+fields.map(([k,val])=>k+'\n'+(val||'Not completed')+'\n').join('\n')+'\nPrepared using the Best Goodbyes standalone demo. Personal wishes are not automatically legally binding. Store this file somewhere you control.';
+ downloadText('my-best-goodbyes-plan.txt',body);
+ toast('Your plan has been prepared for download.');
+});
+function v(id){return document.getElementById(id).value.trim()}
+function downloadText(filename,content,type='text/plain'){
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function downloadTribute(){
+ const text='BEST GOODBYES — TRIBUTE OUTLINE\n\nName: '+v('memName')+'\nDates: '+v('memDates')+'\n\nLife story:\n'+v('memStory')+'\n\nTribute:\n'+v('memMessage')+'\n\nThis outline was created locally using the Best Goodbyes demo.';
+ downloadText('memorial-tribute-outline.txt',text);toast('Your tribute outline is ready to save.');
+}
+function downloadCalendar(){
+ const title=v('dateTitle'),date=v('dateValue');if(!title||!date){toast('Please add a reminder title and date first.');return}
+ const compact=date.replaceAll('-','');const next=new Date(date+'T09:00:00');const end=new Date(next.getTime()+60*60*1000);
+ const fmt=d=>d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+'00Z';
+ const ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Best Goodbyes//Reminder//EN\nBEGIN:VEVENT\nUID:'+Date.now()+'@bestgoodbyes.demo\nDTSTAMP:'+fmt(new Date())+'\nDTSTART:'+fmt(next)+'\nDTEND:'+fmt(end)+'\nSUMMARY:'+title.replace(/[,;\\]/g,' ')+'\nEND:VEVENT\nEND:VCALENDAR';
+ downloadText('best-goodbyes-reminder.ics',ics,'text/calendar');toast('Calendar reminder downloaded. Open it to add it to your calendar.');
+}
+function moderate(btn,status){
+ const row=btn.closest('.admin-row');const name=row.querySelector('strong').textContent;row.innerHTML='<div><strong>'+name+'</strong><br><small>Sample listing · '+status.toUpperCase()+'</small></div><span class="pill">'+status+'</span>';
+ const count=document.querySelectorAll('#adminListings .admin-row').length;
+ const pending=[...document.querySelectorAll('#adminListings .admin-row')].filter(r=>r.textContent.includes('Approve')).length;
+ document.getElementById('pendingCount').textContent=pending;
+ toast(name+' marked '+status+' in this demo.');
+}
+function resetDemo(){
+ document.getElementById('adminListings').innerHTML=`
+ <div class="admin-row"><div><strong>Willow & Stone Funeral Care</strong><br><small>Funeral director · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>
+ <div class="admin-row"><div><strong>Kindred Farewell Celebrants</strong><br><small>Celebrant · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>
+ <div class="admin-row"><div><strong>Reading Pet Support Group</strong><br><small>Community pet help · Sample listing</small></div><div class="row"><button class="btn small" onclick="moderate(this,'approved')">Approve</button><button class="btn small outline" onclick="moderate(this,'rejected')">Reject</button></div></div>`;
+ document.getElementById('pendingCount').textContent='3';toast('Demo listings reset.');
+}
 </script>
 </body>
 </html>
