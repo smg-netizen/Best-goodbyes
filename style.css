@@ -361,7 +361,9 @@ header {
   background-repeat: no-repeat;
   z-index: 0;
 }
-
+.hero-photo {
+  min-height: 365px;
+}
 .hero-inner {
   position: relative;
   z-index: 1;
