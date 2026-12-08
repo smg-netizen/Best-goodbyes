@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
@@ -11,7 +10,6 @@
 <body>
 <div class="topbar"><strong>BEST GOODBYES</strong><span>OFFLINE TEST VERSION · Nothing is published or sent</span></div>
 <header id="home">
-
 <div aria-label="A deer walking away along a sunlit woodland path" class="hero-photo photo-deer" role="img"></div><div class="hero-inner">
 <div class="brand">Best Goodbyes</div>
 <h1>When life changes,<br/>we help you find your way.</h1>
@@ -251,7 +249,7 @@
 </section>
 <section id="about">
 <div class="section-head"><div aria-label="Illustrative photograph for about section" class="section-photo photo-deer" role="img"></div><div class="head-copy"><div class="eyebrow">Our promise</div><h2>We organise. We connect. We guide.</h2><p class="lead">Best Goodbyes is designed to help people find their next step without adding pressure or unnecessary complexity.</p></div></div>
-<div class="feature"><h3>Privacy by design</h3><p>This is an offline-friendly standalone demonstration. It does not create an account, send a form to a server or upload your plans, photos or documents. The photographs are embedded in the accompanying style file, so no separate image downloads are needed. External guidance links need an internet connection. Downloads are saved by your browser to your device. If you choose to use an external service, that provider's privacy and sharing settings apply.</p></div>
+<div class="feature"><h3>Privacy by design</h3><p>This is an offline-friendly standalone demonstration. It does not create an account, send a form to a server or upload your plans, photos or documents. Photographs are loaded from the separate Assets folder, which must sit alongside index.html and style.css. External guidance links need an internet connection. Downloads are saved by your browser to your device. If you choose to use an external service, that provider's privacy and sharing settings apply.</p></div>
 <p class="smallprint">Demo notice: Sample providers, people, charities and interactions are fictional and are included only to demonstrate the proposed website. This is not an emergency service or legal advice. Always use current official guidance for your circumstances.</p>
 </section>
 </main>
@@ -287,7 +285,7 @@ function goCard(card){const h=card.querySelector('[data-target]');if(!h)return;c
 function cardKey(e,card){if(e.key==='Enter'||e.key===' '){e.preventDefault();goCard(card)}}
 function goSearch(sectionId,fieldId,serviceType){go(sectionId);if(serviceType){const sel=document.getElementById('serviceType');if(sel)sel.value=serviceType}setTimeout(()=>{const f=document.getElementById(fieldId);if(f){f.focus();if(serviceType)f.value='Reading'}},450)}
 function filterResources(inputId,listId){const q=document.getElementById(inputId).value.toLowerCase().trim();let shown=0;document.querySelectorAll('#'+listId+' .resource').forEach(el=>{const ok=!q||(el.dataset.terms+' '+el.innerText).toLowerCase().includes(q);el.style.display=ok?'':'none';if(ok)shown++});if(!shown)toast('No exact match. Try a broader search such as bereavement, pet or volunteer.')}
- function searchWear(){const q=document.getElementById('wearSearch').value.trim().toLowerCase();const area=document.getElementById('wearArea').value.trim();const links=[['Clothing shops','https://www.google.com/maps/search/clothing+shops+near+'+encodeURIComponent(area||'me')],['Charity shops','https://www.google.com/maps/search/charity+shops+near+'+encodeURIComponent(area||'me')],['Formalwear and suits','https://www.google.com/maps/search/formalwear+suits+near+'+encodeURIComponent(area||'me')],['Shoes and accessories','https://www.google.com/maps/search/shoe+shops+near+'+encodeURIComponent(area||'me')]];const out=document.getElementById('wearResults');out.innerHTML=links.map(([name,url])=>`<div class="result"><strong>${name}</strong><p>Search for ${escapeText(q||'funeral-appropriate clothing')} ${area?'around '+escapeText(area):'near your current area'}.</p><a href="${url}" target="_blank" rel="noopener">Open nearby search ↗</a></div>`).join('')}
+function searchWear(){const q=document.getElementById('wearSearch').value.trim().toLowerCase();const area=document.getElementById('wearArea').value.trim();const searchTerm=q?encodeURIComponent(q+' '):'';const place=encodeURIComponent(area||'me');const links=[['Clothing shops','https://www.google.com/maps/search/'+searchTerm+'clothing+shops+near+'+place],['Charity shops','https://www.google.com/maps/search/'+searchTerm+'charity+shops+near+'+place],['Formalwear and suits','https://www.google.com/maps/search/'+searchTerm+'formalwear+suits+near+'+place],['Shoes and accessories','https://www.google.com/maps/search/'+searchTerm+'shoe+shops+near+'+place]];const out=document.getElementById('wearResults');out.innerHTML=links.map(([name,url])=>`<div class="result"><strong>${name}</strong><p>Search for ${escapeText(q||'funeral-appropriate clothing')} ${area?'around '+escapeText(area):'near your current area'}.</p><a href="${url}" target="_blank" rel="noopener">Open nearby search ↗</a></div>`).join('')}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
 function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function searchServices(){
