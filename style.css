@@ -75,16 +75,71 @@ footer p{color:#d1d0c9;max-width:650px}
 .admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
 .admin-row:last-child{border:0}
 
+
 /* BEST GOODBYES - PHOTOGRAPHS FROM ASSETS FOLDER */
-.photo-deer{background-image:url("Assets/Hero-Woodland-Deer.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-support{background-image:url("Assets/Help-Support-Hands.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-planning{background-image:url("Assets/Planning-Notebook.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-celebrant{background-image:url("Assets/Service-Flowers.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-hearse{background-image:url("Assets/Funeral-Horse-Carriage.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-memory{background-image:url("Assets/Remember-Candles.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-volunteer{background-image:url("Assets/Community-Volunteers.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-pets{background-image:url("Assets/Community-Pets.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
-.photo-clothing{background-image:url("Assets/What-to-Wear-Clothes.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+
+.photo-deer {
+  background-image: url("assets/hero-woodland-deer.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-support {
+  background-image: url("assets/Help-Support-Hands.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-planning {
+  background-image: url("assets/Planning-Notebook.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-celebrant {
+  background-image: url("assets/Service-Flowers.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-hearse {
+  background-image: url("assets/Funeral-Horse-Carriage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-memory {
+  background-image: url("assets/Remember-Candles.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-volunteer {
+  background-image: url("assets/Community-Volunteers.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-pets {
+  background-image: url("assets/Community-Pets.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photo-clothing {
+  background-image: url("assets/What-to-Wear-Clothes.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
 /* MOBILE AND ACCESSIBILITY FINISH */
 @media (max-width:900px){
