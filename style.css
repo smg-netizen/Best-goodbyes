@@ -76,342 +76,72 @@ footer p{color:#d1d0c9;max-width:650px}
 .admin-row:last-child{border:0}
 
 /* BEST GOODBYES - PHOTOGRAPHS FROM ASSETS FOLDER */
+.photo-deer{background-image:url("Assets/Hero-Woodland-Deer.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-support{background-image:url("Assets/Help-Support-Hands.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-planning{background-image:url("Assets/Planning-Notebook.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-celebrant{background-image:url("Assets/Service-Flowers.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-hearse{background-image:url("Assets/Funeral-Horse-Carriage.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-memory{background-image:url("Assets/Remember-Candles.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-volunteer{background-image:url("Assets/Community-Volunteers.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-pets{background-image:url("Assets/Community-Pets.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-clothing{background-image:url("Assets/What-to-Wear-Clothes.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
 
-.photo-deer {
-  background-image: url("Assets/Hero-Woodland-Deer.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+/* MOBILE AND ACCESSIBILITY FINISH */
+@media (max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two-col{grid-template-columns:1fr}
+ .hero-inner{padding:55px 22px}
 }
-
-.photo-support {
-  background-image: url("Assets/Help-Support-Hands.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+@media (max-width:600px){
+ body{font-size:16px}
+ .topbar{flex-wrap:wrap;padding:12px 16px}
+ .hero-inner{padding:42px 19px 48px}
+ h1{font-size:2.5rem}
+ .hero-inner p{font-size:1.08rem}
+ main{padding:27px 15px 50px}
+ section{margin-bottom:42px;scroll-margin-top:75px}
+ .section-head{align-items:flex-start;gap:12px}
+ .section-photo{width:105px;height:100px;border-radius:12px}
+ h2{font-size:1.9rem}
+ .grid{grid-template-columns:1fr;gap:13px}
+ .card{padding:19px}
+ .feature{padding:19px}
+ .step{padding:13px}
+ .admin-row{align-items:flex-start;flex-direction:column}
+ .hero-actions .btn{width:100%}
+ .footer-inner{flex-direction:column}
 }
-
-.photo-planning {
-  background-image: url("Assets/Planning-Notebook.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+@media (max-width:380px){
+ .section-head{flex-direction:column}
+ .section-photo{width:100%;height:165px}
+ h1{font-size:2.15rem}
 }
-
-.photo-celebrant {
-  background-image: url("Assets/Service-Flowers.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card[role="link"]:focus-visible{outline:3px solid var(--gold-dark);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+.section-photo{display:block;object-fit:cover;object-position:center;background-color:var(--sage-pale)}
+.photo-deer,.photo-support,.photo-planning{background-size:cover;background-position:center;background-repeat:no-repeat}
+@media (max-width:600px){.section-photo{max-width:100%}}
+.section-head,.head-copy{min-width:0}
+.section-photo{flex-shrink:0}
+button,.btn,.card-link{-webkit-tap-highlight-color:transparent}
+button,.btn{min-height:44px}
+button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input,select,textarea{font-size:16px}
+input::placeholder,textarea::placeholder{color:#777973;opacity:1}
+a{text-underline-offset:3px}
+a:hover{color:#6f5933}
+.btn:active,button:active{transform:scale(.98)}
+.card[role="link"]{cursor:pointer}
+.card[role="link"]:focus-visible{outline:3px solid var(--gold-dark);outline-offset:3px}
 
-.photo-hearse {
-  background-image: url("Assets/Funeral-Horse-Carriage.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.photo-memory {
-  background-image: url("Assets/Remember-Candles.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.photo-volunteer {
-  background-image: url("Assets/Community-Volunteers.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.photo-pets {
-  background-image: url("Assets/Community-Pets.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.photo-clothing {
-  background-image: url("Assets/What-to-Wear-Clothes.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* ==================================
-   BEST GOODBYES
-   MOBILE AND ACCESSIBILITY FINISH
-================================== */
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .two-col {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-inner {
-    padding: 55px 22px;
-  }
-}
-
-@media (max-width: 600px) {
-  body {
-    font-size: 16px;
-  }
-
-  .topbar {
-    flex-wrap: wrap;
-    padding: 12px 16px;
-  }
-
-  .hero-inner {
-    padding: 42px 19px 48px;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  .hero-inner p {
-    font-size: 1.08rem;
-  }
-
-  main {
-    padding: 27px 15px 50px;
-  }
-
-  section {
-    margin-bottom: 42px;
-    scroll-margin-top: 75px;
-  }
-
-  .section-head {
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .section-photo {
-    width: 105px;
-    height: 100px;
-    border-radius: 12px;
-  }
-
-  h2 {
-    font-size: 1.9rem;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .card {
-    padding: 19px;
-  }
-
-  .feature {
-    padding: 19px;
-  }
-
-  .step {
-    padding: 13px;
-  }
-
-  .admin-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 380px) {
-  .section-head {
-    flex-direction: column;
-  }
-
-  .section-photo {
-    width: 100%;
-    height: 165px;
-  }
-
-  h1 {
-    font-size: 2.15rem;
-  }
-}
-
-/* Clear keyboard focus */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-.card[role="link"]:focus-visible {
-  outline: 3px solid var(--gold-dark);
-  outline-offset: 3px;
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-/* ==================================
-   BEST GOODBYES
-   SECTION PHOTOGRAPH FINISH
-================================== */
-
-.section-photo {
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  background-color: var(--sage-pale);
-}
-
-.photo-deer,
-.photo-support,
-.photo-planning {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* Keep photographs tidy on smaller screens */
-@media (max-width: 600px) {
-  .section-photo {
-    max-width: 100%;
-  }
-}
-
-/* Prevent images from overflowing their sections */
-.section-head,
-.head-copy {
-  min-width: 0;
-}
-
-.section-photo {
-  flex-shrink: 0;
-}
-
-/* ==================================
-   BEST GOODBYES
-   BUTTON AND LINK IMPROVEMENTS
-================================== */
-
-button,
-.btn,
-.card-link {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-.btn {
-  min-height: 44px;
-}
-
-button:disabled,
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-input,
-select,
-textarea {
-  font-size: 16px;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #777973;
-  opacity: 1;
-}
-
-a {
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  color: #6f5933;
-}
-
-.btn:active,
-button:active {
-  transform: scale(0.98);
-}
-
-/* Make clickable cards easier to recognise */
-.card[role="link"] {
-  cursor: pointer;
-}
-
-.card[role="link"]:focus-visible {
-  outline: 3px solid var(--gold-dark);
-  outline-offset: 3px;
-}
-
-/* ==================================
-   BEST GOODBYES
-   PLANNING PHOTO PLACEHOLDER
-================================== */
-
-.photo-planning {
-  background:
-    linear-gradient(
-      135deg,
-      rgba(48, 50, 52, 0.12),
-      rgba(135, 148, 134, 0.25)
-    ),
-    linear-gradient(
-      135deg,
-      #d9d2c2,
-      #879486,
-      #e9eee8
-    );
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
+/* Resource links used in the support and clothing sections */
+.resource-list{display:grid;gap:12px;margin-top:16px}
+.resource{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.resource p{margin:6px 0 0;color:var(--muted)}
 
 /* HERO WOODLAND PHOTOGRAPH */
-
-header {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: 0;
-}
-.hero-photo {
-  min-height: 365px;
-}
-.hero-inner {
-  position: relative;
-  z-index: 1;
-}
+header{position:relative;overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;min-height:365px;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}
+.hero-inner{position:relative;z-index:1}
